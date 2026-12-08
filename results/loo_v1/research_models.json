@@ -1,0 +1,56 @@
+{
+  "frozen_utc": "2026-12-08T17:23:02.689560+00:00",
+  "selection": "Best model-validation nDCG10 within each user-requested family",
+  "models": {
+    "sasrec4": {
+      "data": "data/recsys_ml32m/final_sasrec4",
+      "dimension": 128,
+      "pq_m": [
+        8,
+        16
+      ],
+      "checkpoint": {
+        "best_epoch": 10,
+        "selection_metric": "model_validation_ndcg_at_10",
+        "best_metric": 0.11383651818797746,
+        "initial_metrics": {
+          "n_queries": 500,
+          "recall_at_1": 0.0,
+          "recall_at_10": 0.0,
+          "recall_at_100": 0.0,
+          "ndcg_at_10": 0.0
+        },
+        "stop_reason": "early_stopping",
+        "training_seconds": 460.94132760301,
+        "model_validation_users": 500,
+        "test_used_for_selection": false
+      }
+    },
+    "twotower_large": {
+      "data": "data/recsys_ml32m/twotower_large",
+      "dimension": 256,
+      "pq_m": [
+        16,
+        32
+      ],
+      "checkpoint": {
+        "best_epoch": 13,
+        "best_model_validation_ndcg10": 0.06590060907091493,
+        "stop_reason": "training_time_budget",
+        "training_seconds": 900.0511491399957,
+        "test_used_for_selection": false,
+        "parameter_count": 65808128,
+        "checkpoint_sha256": "120faabdef7cedd0f5b15c1b303c5794b139ce5cda82a08bc2cc18c269db3d1a"
+      }
+    }
+  },
+  "shared_catalog_items": 54596,
+  "shared_ann_validation_users": 1000,
+  "shared_test_users": 5000,
+  "notes": [
+    "Raw model inner products, no normalization or dimension truncation.",
+    "PQ subvector dimensions16/8 give matching compression ratios across128D and256D models.",
+    "Different model dimensions and query-history encoding mean this is not a causal isolation of architecture.",
+    "ALS and smaller model variants remain model-quality controls, not the primary ANN pair."
+  ]
+}

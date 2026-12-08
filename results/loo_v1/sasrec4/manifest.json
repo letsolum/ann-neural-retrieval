@@ -1,0 +1,102 @@
+{
+  "created_utc": "2026-12-08T17:15:07.420318+00:00",
+  "model": "sasrec_sampled_softmax_ml32m",
+  "training_performed": true,
+  "pretrained_model_used": false,
+  "dataset": "MovieLens32M",
+  "source_commit": "7e350285fb4721377c96e20ace7c74bf19bea57b",
+  "export_query_records_sha256": "50d42ccc24d4291b96d71d68c4a3dba5ba047822f9e72b7f3c267caf66904fd1",
+  "frozen_training_directory": "data/recsys_ml32m/sasrec4",
+  "metric": "inner_product",
+  "normalization": "NONE: raw sequential hidden/output embedding inner product",
+  "embedding_dim": 128,
+  "counts": {
+    "items": 54596,
+    "queries": 6000,
+    "validation": 1000,
+    "test": 5000
+  },
+  "item_norms": {
+    "min": 0.9871386289596558,
+    "max": 2.4234659671783447,
+    "mean": 1.9249194860458374,
+    "std": 0.32636338472366333,
+    "p05": 1.2413922548294067,
+    "p95": 2.3541982173919678
+  },
+  "query_norms": {
+    "min": 9.822490692138672,
+    "max": 21.344392776489258,
+    "mean": 15.5062894821167,
+    "std": 2.4016387462615967,
+    "p05": 12.24207878112793,
+    "p95": 20.029346466064453
+  },
+  "training_config": {
+    "source_data": "data/recsys_ml32m/twotower",
+    "query_records": "data/recsys_ml32m/evaluation_v3/query_records.json",
+    "ratings": null,
+    "source": "external/gsasrec",
+    "out": "data/recsys_ml32m/sasrec4",
+    "export_dir": null,
+    "device": "cuda",
+    "epochs": 30,
+    "batch_size": 128,
+    "negatives": 64,
+    "dimension": 128,
+    "length": 100,
+    "heads": 2,
+    "blocks": 4,
+    "dropout": 0.2,
+    "learning_rate": 0.001,
+    "max_training_seconds": 1200.0,
+    "patience": 4,
+    "seed": 42,
+    "export_only": false,
+    "defer_export": true,
+    "model": "sasrec_sampled_softmax_from_scratch",
+    "n_items": 54596,
+    "source_commit": "7e350285fb4721377c96e20ace7c74bf19bea57b",
+    "pretrained_weights_used": false,
+    "source_url": "https://github.com/asash/gSASRec-pytorch",
+    "training_split_sha256": "75835aa38965bfc8cd13088913ca9ce66f97a934fe1debf7d9b3c326f72bcbae",
+    "query_records_sha256": "50d42ccc24d4291b96d71d68c4a3dba5ba047822f9e72b7f3c267caf66904fd1",
+    "model_validation_initial": {
+      "n_queries": 500,
+      "recall_at_1": 0.0,
+      "recall_at_10": 0.0,
+      "recall_at_100": 0.0,
+      "ndcg_at_10": 0.0
+    },
+    "training_users": 198361,
+    "training_positive_interactions_source": 15422519,
+    "training_position_targets_per_epoch": 9830414,
+    "loss": "sampled-softmax cross-entropy, positive+64(default) uniform negatives per valid position; collisions with that target masked",
+    "negative_limitation": "Other known user positives may be sampled as negatives; no future targets are consulted.",
+    "sequence_policy": "Last length+1 train-positive items per user; shift by1; padding N+1, valid items1..N; same-time training ties follow raw item order.",
+    "attention_safety_patch": "Fully-masked padding rows receive zero logits before softmax, then zero attention, preventing NaN backward; valid-row architecture unchanged.",
+    "checkpoint_selection": "Highest model-validation filtered full-catalog nDCG10 only. Test evaluation deferred by default."
+  },
+  "model_selection": {
+    "best_epoch": 10,
+    "selection_metric": "model_validation_ndcg_at_10",
+    "best_metric": 0.11383651818797746,
+    "initial_metrics": {
+      "n_queries": 500,
+      "recall_at_1": 0.0,
+      "recall_at_10": 0.0,
+      "recall_at_100": 0.0,
+      "ndcg_at_10": 0.0
+    },
+    "stop_reason": "early_stopping",
+    "training_seconds": 460.94132760301,
+    "model_validation_users": 500,
+    "test_used_for_selection": false
+  },
+  "checkpoint_sha256": "b40529218cddccd76cda0104c67848c9accd1d763b692176b51cc2e6b518c293",
+  "limitations": [
+    "Latest100 train-positive transitions per user; no long-range history beyond100 inputs.",
+    "Sampled-softmax negatives exclude the target only; other known positives can be false negatives.",
+    "Per-user chronological warm-target benchmark, not a global chronological deployment simulation."
+  ]
+}

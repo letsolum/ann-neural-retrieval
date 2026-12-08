@@ -1,0 +1,34 @@
+{
+  "experiment": "exploratory_rerank_candidate_depth",
+  "parent_run": "results/esci",
+  "host": "research-worker",
+  "n": 164900,
+  "d": 384,
+  "faiss": "1.16.0",
+  "threads": 4,
+  "seed": 42,
+  "actual_nlist": 256,
+  "loadavg_start": [
+    4.11767578125,
+    5.97998046875,
+    5.85986328125
+  ],
+  "sha256": {
+    "embeddings.npy": "39ad7f11af8da001879efbb4f0b99cf232fc2c36fa08aefa52708d77094af972",
+    "queries.npy": "84403c2fe97d4811de013abe07241c19551be9afde30506e5f024df042ce8f27",
+    "qrels.json": "716a5089325ac56e5a7773145dac67ef5b8a5228d88710ac6715e5cb9ea68d7e"
+  },
+  "notes": [
+    "Follow-up hypothesis prompted by main test curves; exploratory, not a fresh confirmatory test.",
+    "Same original training rows, query IDs, validation/test split and timing query subset.",
+    "Retrieve L approximate candidates, exactly rerank them, truncate returned list to100.",
+    "All latency includes candidate search, raw-vector fetch, exact scores, sort and truncation.",
+    "Rebuilt PQ; coarse-centroid hash checked against original. Retained raw vectors included in memory."
+  ],
+  "completed_configurations": 12,
+  "loadavg_finish": [
+    5.78076171875,
+    6.13427734375,
+    5.921875
+  ]
+}

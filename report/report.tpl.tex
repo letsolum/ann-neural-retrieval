@@ -1,0 +1,201 @@
+\documentclass[11pt,a4paper]{article}
+% Шаблон отчёта: числа в двойных фигурных скобках подставляет build_report.py из analysis/numbers.json.
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{STIXTwoText}[Extension=.otf,UprightFont=*-Regular,BoldFont=*-SemiBold,ItalicFont=*-Italic,BoldItalicFont=*-SemiBoldItalic]
+\setmathfont{STIXTwoMath-Regular.otf}
+\setmonofont{DejaVuSansMono}[Extension=.ttf,UprightFont=*,BoldFont=*-Bold,Scale=0.82]
+\usepackage{polyglossia}
+\setdefaultlanguage{russian}
+\setotherlanguage{english}
+\usepackage[a4paper,margin=2.4cm]{geometry}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf,labelsep=period}
+\captionsetup[table]{position=top,skip=4pt}
+\usepackage{enumitem}
+\setlist{itemsep=1pt,topsep=3pt,leftmargin=*}
+\usepackage[hidelinks]{hyperref}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{12pt plus 2pt}{5pt}{\normalfont\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{8pt plus 2pt}{3pt}{\normalfont\normalsize\bfseries}}
+\makeatother
+\renewcommand{\arraystretch}{1.1}
+
+\title{Качество и эффективность приближённого поиска соседей в neural retrieval}
+\author{Егор Степашин, Кирилл Зорин\\[2pt]\small МФТИ, курс «Рекомендательные системы», 2026}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-1.5em}
+
+\begin{abstract}
+В neural retrieval кандидатов для рекомендаций отбирают поиском объектов с наибольшим скалярным произведением с вектором пользователя. Мы сравнили точный поиск и три семейства приближённых индексов — HNSW, IVF-Flat и IVF-PQ — на векторах двух моделей, обученных на MovieLens-32M с глобальным временным разбиением: SASRec и BPR-MF. При 95\% совпадения с точным top-10 лучший индекс ускоряет поиск в {{sas_sel95_speedup}} раза для SASRec и в {{mf_sel95_speedup}} раза для BPR-MF; изменение nDCG@10 на {{ml_n_test}} тестовых пользователях не обнаружено. HNSW и IVF-Flat почти равны. PQ уменьшает индекс в {{pq_comp_lo}}–{{pq_comp_hi}} раз, но без пересчёта находит лишь {{pq_recall_lo_n}}–{{pq_recall_hi_n}}\% точного top-10. Исключение просмотренных фильмов снижает точность индекса и замедляет поиск, сильнее всего у пользователей с длинной историей.
+\end{abstract}
+
+\section{Введение}
+
+В двухстадийной рекомендательной системе первая стадия отбирает сотню кандидатов из всего каталога, вторая их ранжирует. В neural retrieval модель сопоставляет пользователю вектор $q$, каждому объекту — вектор $v_i$, а кандидаты — объекты с наибольшим $\langle q, v_i \rangle$ (maximum inner product search, MIPS). Точный поиск требует $N$ скалярных произведений на запрос, где $N$ — размер каталога. Приближённые индексы (ANN) заранее строят граф или разбиение на кластеры и при запросе просматривают только часть каталога: это быстрее, но часть настоящих соседей может потеряться.
+
+Мы проверяли три вопроса: во сколько раз ANN быстрее при 95\% и 99\% совпадения с точным поиском; меняется ли при этом качество рекомендаций; что даёт сжатие векторов. В рекомендациях у задачи есть особенности, которых нет в стандартных бенчмарках: векторы не нормированы, а просмотренные пользователем объекты нужно исключать из выдачи.
+
+\section{Обзор литературы}
+
+\textbf{ANN-индексы.} HNSW [1] строит многоуровневый граф близости и ищет жадным обходом; ширину поиска задаёт efSearch. Индексы IVF разбивают векторы на кластеры и при запросе просматривают nprobe ближайших. Product quantization [2] кодирует части вектора номерами центроидов: индекс становится в десятки раз меньше, но появляется ошибка квантования. OPQ [3] уменьшает её поворотом пространства, ScaNN [4] — анизотропным квантованием, рассчитанным на MIPS. Мы используем реализации Faiss [5].
+
+\textbf{MIPS.} Скалярное произведение не является метрикой, поэтому MIPS часто сводят к поиску по евклидову расстоянию, добавляя координату, выравнивающую нормы [6, 7]. Графовые индексы можно строить и прямо для скалярного произведения [8]; Faiss поддерживает его в HNSW и IVF, и мы обходимся без сведения.
+
+\textbf{Рекомендательные модели и оценка.} Схема «отбор кандидатов поиском соседей + ранкер» описана, например, для YouTube [9]. Мы берём SASRec [10] в реализации из репозитория gSASRec [11] и матричную факторизацию, обученную с BPR [12]; бейзлайны — популярность и ALS [13]. Метрики считаем по полному каталогу [14], данные делим глобально по времени: разбиение по последним событиям каждого пользователя пропускает в обучение будущее [15].
+
+\section{Постановка эксперимента}
+
+\subsection{Данные}
+
+MovieLens-32M [16] содержит {{ds_raw_ratings}} оценок; положительной считаем оценку 4 и выше. Порог разбиения $T$ — {{ds_cutoff}} года, квантиль {{ds_cutoff_q}} времени положительных событий. Обучение — все положительные события до $T$: {{ds_train}} взаимодействий, {{ds_users}} пользователей; каталог — все фильмы из обучения, их {{ds_items}}. Таргет — последний положительный фильм пользователя после $T$ из каталога. Оцениваем пользователей, у которых до $T$ не меньше трёх положительных событий ({{ds_eligible}}), — BPR-MF нужен обученный вектор пользователя. Их делим на непересекающиеся группы: 500 для выбора эпохи модели, {{ml_n_annval}} для выбора настроек индекса и {{ml_n_test}} для теста.
+
+Из выдачи исключаем все фильмы, оценённые пользователем до таргета. У тестовых пользователей их в среднем {{sas_seen_mean}} (медиана {{sas_seen_median}}), поэтому у индекса запрашиваем $100 + |\mathrm{seen}|$ кандидатов — одинаково для точного поиска и всех индексов.
+
+\subsection{Модели}
+
+\textbf{SASRec}: 4 блока самовнимания, 2 головы, размерность {{sas_dim}}, история до 100 событий; обучение — sampled softmax с {{sas_neg}} негативами. Запрос — выход последней позиции по положительным событиям пользователя до таргета (включая события после $T$); фильмы вне каталога из истории выбрасываются. \textbf{BPR-MF}: векторы пользователей и фильмов размерности {{mf_dim}} с остаточной MLP $256\to512\to512\to256$, обучение — BPR с {{mf_neg}} негативами; запрос — вектор пользователя, обученный до $T$. Обе модели обучены с нуля, эпоха выбрана по nDCG@10 на группе выбора модели. Бейзлайны: Popularity, DecayPop (популярность с периодом полураспада 30 дней) и ALS со 128 факторами.
+
+\begin{table}[ht]
+\centering
+\caption{Качество моделей при точном поиске: тест, {{q_n_test}} пользователей, полный каталог.}
+\begin{tabular}{lrrr}
+\toprule
+Модель & HitRate@10 & HitRate@100 & nDCG@10 \\
+\midrule
+Popularity & {{q_pop_r10}} & {{q_pop_r100}} & {{q_pop_ndcg}} \\
+DecayPop & {{q_dpop_r10}} & {{q_dpop_r100}} & {{q_dpop_ndcg}} \\
+ALS & {{q_als_r10}} & {{q_als_r100}} & {{q_als_ndcg}} \\
+BPR-MF & {{q_mf_r10}} & {{q_mf_r100}} & {{q_mf_ndcg}} \\
+SASRec & {{q_sas_r10}} & {{q_sas_r100}} & {{q_sas_ndcg}} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+SASRec — лучшая модель (табл. 1). BPR-MF уступает ALS и DecayPop, но для нашей задачи важно другое: её векторы устроены иначе, чем у SASRec, — другая размерность, функция потерь и источник запроса.
+
+\subsection{Индексы и метрики}
+
+Все индексы из Faiss {{faiss_version}}, метрика — скалярное произведение, векторы не нормируются. HNSW: $M \in \{16, 32\}$, efConstruction = 200, efSearch от 16 до 512. IVF-Flat: {{ml_nlist}} кластеров, nprobe от 1 до {{ml_nlist}}. IVF-PQ: те же кластеры, код из 8–32 байт на вектор, с точным пересчётом кандидатов по исходным векторам и без него. Всего {{sas_configs}} настройки на модель.
+
+\textbf{ANN Recall@10} — доля точного top-10 (после исключения просмотренного), которую вернул индекс. \textbf{HitRate@10} и \textbf{nDCG@10} — попадание таргета в выдачу. \textbf{Время} — одиночный запрос на CPU в {{ml_threads}} потока, включая исключение просмотренного и пересчёт, без вычисления вектора пользователя; {{ml_timing_n}} запросов, {{ml_repeats}} повтора. \textbf{Размер} — сериализованный индекс, для вариантов с пересчётом — вместе с исходными векторами. Для порогов 95\% и 99\% выбираем самую быструю настройку, у которой ANN Recall@10 на группе настройки не ниже порога, и отчитываемся на тесте. Интервалы для изменения nDCG@10 — 95\% парный бутстрэп по тестовым пользователям.
+
+\section{Результаты}
+
+\subsection{Скорость и совпадение с точным поиском}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.92\linewidth]{figs/pareto.pdf}
+\caption{ANN Recall@10 против времени на запрос. Пунктир — 95\%, звезда — точный поиск.}
+\end{figure}
+
+\begin{table}[ht]
+\centering
+\caption{Настройки, выбранные под порог совпадения, на тесте. $\Delta$nDCG@10 — изменение относительно точного поиска с 95\% интервалом.}
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrrrlr}
+\toprule
+Модель & Индекс & ANN Recall@10 & мс & Ускорение & $\Delta$nDCG@10 & МиБ \\
+\midrule
+SASRec & точный & 100\% & {{sas_flat_ms}} & 1,0 & — & {{sas_flat_mib}} \\
+ & 95\%: {{sas_sel95_short}} & {{sas_sel95_recall}} & {{sas_sel95_ms}} & {{sas_sel95_speedup}} & {{sas_sel95_dndcg}} [{{sas_sel95_dndcg_lo}}; {{sas_sel95_dndcg_hi}}] & {{sas_sel95_mib}} \\
+ & 99\%: {{sas_sel99_short}} & {{sas_sel99_recall}} & {{sas_sel99_ms}} & {{sas_sel99_speedup}} & {{sas_sel99_dndcg}} [{{sas_sel99_dndcg_lo}}; {{sas_sel99_dndcg_hi}}] & {{sas_sel99_mib}} \\
+\midrule
+BPR-MF & точный & 100\% & {{mf_flat_ms}} & 1,0 & — & {{mf_flat_mib}} \\
+ & 95\%: {{mf_sel95_short}} & {{mf_sel95_recall}} & {{mf_sel95_ms}} & {{mf_sel95_speedup}} & {{mf_sel95_dndcg}} [{{mf_sel95_dndcg_lo}}; {{mf_sel95_dndcg_hi}}] & {{mf_sel95_mib}} \\
+ & 99\%: {{mf_sel99_short}} & {{mf_sel99_recall}} & {{mf_sel99_ms}} & {{mf_sel99_speedup}} & {{mf_sel99_dndcg}} [{{mf_sel99_dndcg_lo}}; {{mf_sel99_dndcg_hi}}] & {{mf_sel99_mib}} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Кривые HNSW и IVF-Flat почти совпадают (рис. 1), и лучший индекс зависит от модели и порога (табл. 2). У SASRec при 95\% быстрее HNSW, а 99\% на нашей сетке он не достигает, и лучшим становится IVF-Flat; у BPR-MF наоборот. IVF-PQ без пересчёта не доходит до 95\% ни при каком nprobe.
+
+\subsection{Качество рекомендаций}
+
+Для настроек под порог 95\% интервалы изменения nDCG@10 содержат ноль: потери качества на {{ml_n_test}} пользователях не видно. По всем настройкам nDCG@10 держится около уровня точного поиска, пока ANN Recall@10 выше 90\%, и падает только при больших пропусках (рис. 2а): пропущенного соседа заменяет следующий по скору, почти такой же релевантный.
+
+\begin{figure}[ht]
+\centering
+\begin{minipage}[b]{0.47\linewidth}\centering
+\includegraphics[width=\linewidth]{figs/ndcg_vs_recall.pdf}\\[-2pt]{\small (а)}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.47\linewidth}\centering
+\includegraphics[width=\linewidth]{figs/raw_vs_filtered.pdf}\\[-2pt]{\small (б)}
+\end{minipage}
+\caption{(а) nDCG@10 каждой настройки относительно точного поиска; (б) ANN Recall@10 до и после исключения просмотренного (HNSW и IVF-Flat).}
+\end{figure}
+
+\subsection{Исключение просмотренного}
+
+После исключения просмотренного совпадение с точным поиском ниже, чем до него (рис. 2б): например, у BPR-MF с HNSW ($M = 32$, efSearch = 16) — {{mf_hnsw16_filt}} вместо {{mf_hnsw16_raw}}. Просмотренные фильмы стоят в начале выдачи, и после их удаления в top-10 попадают более дальние кандидаты, которые индекс находит хуже. Эффект растёт с длиной истории: у индексов, выбранных под 95\%, совпадение падает с {{sas_sel95_recall_q1}} у четверти пользователей с самой короткой историей до {{sas_sel95_recall_q4}} у четверти с самой длинной (SASRec; у BPR-MF — с {{mf_sel95_recall_q1}} до {{mf_sel95_recall_q4}}). Время поиска тоже растёт с числом просмотренных (рис. 3), потому что индекс должен вернуть больше кандидатов.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.92\linewidth]{figs/latency_seen.pdf}
+\caption{Время на запрос против числа просмотренных фильмов: точный поиск и индекс, выбранный под порог 95\%.}
+\end{figure}
+
+\subsection{Сжатие векторов}
+
+IVF-PQ в {{pq_comp_lo}}–{{pq_comp_hi}} раз меньше точного индекса, но даже при просмотре всех кластеров находит лишь {{sas_pq_recall_lo}}–{{sas_pq_recall_hi}} точного top-10 у SASRec и {{mf_pq_recall_lo}}–{{mf_pq_recall_hi}} у BPR-MF (рис. 4). Кластеры у IVF-Flat и IVF-PQ одинаковые, а IVF-Flat при полном просмотре совпадает с точным поиском, значит, потеря — ошибка квантования. Пересчёт кандидатов по исходным векторам поднимает совпадение до {{sas_pqrr_recall}} (SASRec), но тогда исходные векторы тоже приходится хранить: {{sas_pqrr_mib}} МиБ против {{sas_flat_mib}} МиБ у точного индекса.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.92\linewidth]{figs/storage.pdf}
+\caption{Лучшее совпадение с точным top-10 против размера индекса. Стрелки — от IVF-PQ к IVF-PQ с пересчётом.}
+\end{figure}
+
+\subsection{Точный поиск на GPU и товарный поиск}
+
+Точный поиск на GPU (NVIDIA L40) занимает {{sas_gpu_b1_ms}} мс на одиночный запрос SASRec — почти столько же, сколько HNSW на CPU ({{sas_sel95_ms}} мс), — и обрабатывает {{sas_gpu_b128_qps}} запросов в секунду пачками по 128. Для каталога, который целиком помещается в память GPU, это сильный бейзлайн.
+
+Тот же эксперимент на товарном поиске Amazon ESCI [17] ({{es_items}} товаров, готовые векторы multilingual-e5-small [18]) даёт другой результат: HNSW, выбранный под 95\%, ускоряет поиск в {{es_sel95_speedup}} раза, но nDCG@10 снижается: {{es_sel95_dndcg_rel}} (интервал [{{es_sel95_dndcg_lo}}; {{es_sel95_dndcg_hi}}] не содержит ноль). IVF-PQ с пересчётом 1000 кандидатов возвращает качество точного поиска.
+
+\subsection{Влияние разбиения}
+
+Первая версия эксперимента использовала разбиение по последним событиям каждого пользователя; в среднем {{leak_later_mean}} обучающих событий там были позже теста пользователя. После перехода на глобальный сплит HitRate@10 упал у SASRec с 18,7\% до {{q_sas_r10}}, у BPR-MF — с 11,3\% до {{q_mf_r10}}; порядок моделей сохранился. Вывод об ANN тоже сохранился, но ускорение при 95\% уменьшилось (5,8 → {{sas_sel95_speedup}} у SASRec, 11,2 → {{mf_sel95_speedup}} у BPR-MF): в новом тесте у пользователей в среднем {{sas_seen_mean}} просмотренных фильмов против {{loo_seen_mean}}.
+
+\section{Выводы}
+
+\begin{enumerate}
+\item При 95\% совпадения с точным top-10 ANN ускоряет поиск в {{sas_sel95_speedup}}–{{mf_sel95_speedup}} раза без измеримой потери качества рекомендаций.
+\item HNSW и IVF-Flat на этих данных почти равны; какой быстрее, зависит от модели и порога.
+\item PQ экономит память в {{pq_comp_lo}}–{{pq_comp_hi}} раз, но без пересчёта теряет почти половину соседей, а пересчёт требует хранить исходные векторы.
+\item Точность индекса нужно оценивать после исключения просмотренного: оно снижает совпадение с точным поиском и замедляет поиск у пользователей с длинной историей.
+\end{enumerate}
+
+\textbf{Ограничения.} Каталог небольшой, около 50 тысяч фильмов, и ускорения нельзя переносить на каталоги в миллионы объектов. Оценивались только пользователи с историей до порога. Каждая модель обучена и каждый индекс построен один раз, время измерено на общем сервере. Дальше имеет смысл проверить OPQ и ScaNN, каталоги большего размера и ширину поиска, зависящую от длины истории.
+
+\textbf{Код.} Код, конфигурации и сырые результаты — в репозитории проекта; ANN-эксперимент повторяется на сохранённых векторах без GPU (\texttt{scripts/run\_final\_ann.sh}).
+
+\section*{Литература}
+\small
+\begin{enumerate}[label={[\arabic*]},leftmargin=2.2em,itemsep=0pt]
+\item Malkov Yu. A., Yashunin D. A. Efficient and robust approximate nearest neighbor search using Hierarchical Navigable Small World graphs. IEEE TPAMI, 2020.
+\item Jégou H., Douze M., Schmid C. Product quantization for nearest neighbor search. IEEE TPAMI, 2011.
+\item Ge T., He K., Ke Q., Sun J. Optimized product quantization for approximate nearest neighbor search. CVPR, 2013.
+\item Guo R. et al. Accelerating large-scale inference with anisotropic vector quantization. ICML, 2020.
+\item Douze M. et al. The Faiss library. arXiv:2401.08281, 2024.
+\item Shrivastava A., Li P. Asymmetric LSH (ALSH) for sublinear time maximum inner product search. NeurIPS, 2014.
+\item Bachrach Y. et al. Speeding up the Xbox recommender system using a Euclidean transformation for inner-product spaces. RecSys, 2014.
+\item Morozov S., Babenko A. Non-metric similarity graphs for maximum inner product search. NeurIPS, 2018.
+\item Covington P., Adams J., Sargin E. Deep neural networks for YouTube recommendations. RecSys, 2016.
+\item Kang W.-C., McAuley J. Self-attentive sequential recommendation. ICDM, 2018.
+\item Petrov A. V., Macdonald C. gSASRec: reducing overconfidence in sequential recommendation trained with negative sampling. RecSys, 2023.
+\item Rendle S. et al. BPR: Bayesian personalized ranking from implicit feedback. UAI, 2009.
+\item Hu Y., Koren Y., Volinsky C. Collaborative filtering for implicit feedback datasets. ICDM, 2008.
+\item Krichene W., Rendle S. On sampled metrics for item recommendation. KDD, 2020.
+\item Gusak D., Volodkevich A., Klenitskiy A., Vasilev A., Frolov E. Time to split: exploring data splitting strategies for offline evaluation of sequential recommenders. RecSys, 2025.
+\item Harper F. M., Konstan J. A. The MovieLens datasets: history and context. ACM TiiS, 2015.
+\item Reddy C. K. et al. Shopping Queries Dataset: a large-scale ESCI benchmark for improving product search. arXiv:2206.06588, 2022.
+\item Wang L. et al. Multilingual E5 text embeddings: a technical report. arXiv:2402.05672, 2024.
+\end{enumerate}
+
+\end{document}

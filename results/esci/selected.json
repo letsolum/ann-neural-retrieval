@@ -1,0 +1,146 @@
+[
+  {
+    "target_validation_recall_at_10": 0.9,
+    "selected": "hnsw_m16_efSearch64",
+    "validation": {
+      "n_queries": 500,
+      "n_timed_queries": 100,
+      "ann_recall_at_10": 0.9092,
+      "ann_recall_at_100": 0.76098,
+      "ndcg_at_10": 0.42641846708111014,
+      "relevance_recall_at_100": 0.7017757228082447,
+      "judged_queries": 500,
+      "n_exact_relevance_queries": 500,
+      "judged_fraction_at_10": 0.4782,
+      "judged_fraction_at_100": 0.12875999999999999,
+      "returned_count_mean": 100.0,
+      "latency_mean_ms": 0.37967362666666665,
+      "latency_p50_ms": 0.3678885,
+      "latency_p95_ms": 0.49544335,
+      "latency_mean_ms_repeats": [
+        0.38044674,
+        0.3783963199999998,
+        0.3801778200000001
+      ]
+    },
+    "test": {
+      "n_queries": 500,
+      "n_timed_queries": 100,
+      "ann_recall_at_10": 0.895,
+      "ann_recall_at_100": 0.7398999999999999,
+      "ndcg_at_10": 0.4054701174173312,
+      "relevance_recall_at_100": 0.6552158287419085,
+      "judged_queries": 500,
+      "n_exact_relevance_queries": 500,
+      "judged_fraction_at_10": 0.4432,
+      "judged_fraction_at_100": 0.11212000000000001,
+      "returned_count_mean": 100.0,
+      "latency_mean_ms": 0.37222193,
+      "latency_p50_ms": 0.365699,
+      "latency_p95_ms": 0.49424815000000005,
+      "latency_mean_ms_repeats": [
+        0.37827492000000007,
+        0.3684394800000001,
+        0.3699513900000003
+      ]
+    },
+    "total_storage_bytes": 277072618,
+    "selection_rule": "min validation mean singleton latency among configurations meeting validation ANN Recall@10"
+  },
+  {
+    "target_validation_recall_at_10": 0.95,
+    "selected": "hnsw_m32_efSearch128",
+    "validation": {
+      "n_queries": 500,
+      "n_timed_queries": 100,
+      "ann_recall_at_10": 0.9515999999999999,
+      "ann_recall_at_100": 0.89028,
+      "ndcg_at_10": 0.4305835460511897,
+      "relevance_recall_at_100": 0.7107553544619659,
+      "judged_queries": 500,
+      "n_exact_relevance_queries": 500,
+      "judged_fraction_at_10": 0.4844,
+      "judged_fraction_at_100": 0.12896000000000002,
+      "returned_count_mean": 100.0,
+      "latency_mean_ms": 0.7760564233333334,
+      "latency_p50_ms": 0.771935,
+      "latency_p95_ms": 0.9956814500000002,
+      "latency_mean_ms_repeats": [
+        0.7759324599999999,
+        0.77349502,
+        0.7787417900000007
+      ]
+    },
+    "test": {
+      "n_queries": 500,
+      "n_timed_queries": 100,
+      "ann_recall_at_10": 0.9476000000000001,
+      "ann_recall_at_100": 0.87328,
+      "ndcg_at_10": 0.41812477187342495,
+      "relevance_recall_at_100": 0.6749174028849998,
+      "judged_queries": 500,
+      "n_exact_relevance_queries": 500,
+      "judged_fraction_at_10": 0.451,
+      "judged_fraction_at_100": 0.11214000000000002,
+      "returned_count_mean": 100.0,
+      "latency_mean_ms": 0.7699040033333333,
+      "latency_p50_ms": 0.775076,
+      "latency_p95_ms": 0.9817284000000002,
+      "latency_mean_ms_repeats": [
+        0.7739605800000003,
+        0.7627520600000004,
+        0.7729993700000003
+      ]
+    },
+    "total_storage_bytes": 298154386,
+    "selection_rule": "min validation mean singleton latency among configurations meeting validation ANN Recall@10"
+  },
+  {
+    "target_validation_recall_at_10": 0.99,
+    "selected": "flat",
+    "validation": {
+      "n_queries": 500,
+      "n_timed_queries": 100,
+      "ann_recall_at_10": 1.0,
+      "ann_recall_at_100": 1.0,
+      "ndcg_at_10": 0.43663032628507137,
+      "relevance_recall_at_100": 0.719849624491236,
+      "judged_queries": 500,
+      "n_exact_relevance_queries": 500,
+      "judged_fraction_at_10": 0.4868,
+      "judged_fraction_at_100": 0.12862,
+      "returned_count_mean": 100.0,
+      "latency_mean_ms": 13.809573803333333,
+      "latency_p50_ms": 13.618228,
+      "latency_p95_ms": 14.743564400000002,
+      "latency_mean_ms_repeats": [
+        13.838991829999998,
+        13.852598750000004,
+        13.737130830000005
+      ]
+    },
+    "test": {
+      "n_queries": 500,
+      "n_timed_queries": 100,
+      "ann_recall_at_10": 1.0,
+      "ann_recall_at_100": 1.0,
+      "ndcg_at_10": 0.43514771208586245,
+      "relevance_recall_at_100": 0.7008300625583574,
+      "judged_queries": 500,
+      "n_exact_relevance_queries": 500,
+      "judged_fraction_at_10": 0.46579999999999994,
+      "judged_fraction_at_100": 0.11422000000000002,
+      "returned_count_mean": 100.0,
+      "latency_mean_ms": 13.81826651666667,
+      "latency_p50_ms": 13.6395545,
+      "latency_p95_ms": 15.243583950000001,
+      "latency_mean_ms_repeats": [
+        13.854315530000006,
+        13.91311515,
+        13.68736887
+      ]
+    },
+    "total_storage_bytes": 253286445,
+    "selection_rule": "min validation mean singleton latency among configurations meeting validation ANN Recall@10"
+  }
+]

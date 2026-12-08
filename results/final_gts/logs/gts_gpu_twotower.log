@@ -1,0 +1,7 @@
+{"batch": 1, "mode": "device_resident", "qps": 2001.8728721843004}
+{"batch": 1, "mode": "transfer_inclusive", "qps": 1814.0458924948882}
+{"batch": 32, "mode": "device_resident", "qps": 32039.4469671059}
+{"batch": 32, "mode": "transfer_inclusive", "qps": 29627.053173301818}
+{"batch": 128, "mode": "device_resident", "qps": 49654.46697791742}
+{"batch": 128, "mode": "transfer_inclusive", "qps": 50595.79073378569}
+Complete: results/final_gts/gpu_twotower_large

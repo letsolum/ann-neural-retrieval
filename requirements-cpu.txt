@@ -1,0 +1,11 @@
+# Минимальное окружение для ANN-части на сохранённых векторах, тестов и сборки отчёта (без GPU).
+# Точные версии полного окружения с обучением на GPU — requirements-lock.txt.
+numpy>=2.0
+pandas>=2.0
+scipy>=1.11
+faiss-cpu>=1.8
+threadpoolctl>=3.0
+matplotlib>=3.8
+pyarrow>=14
+pytest>=8
+pypandoc_binary>=1.13

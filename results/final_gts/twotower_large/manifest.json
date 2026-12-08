@@ -1,0 +1,262 @@
+{
+  "created_utc": "2026-12-08T19:51:42.537505+00:00",
+  "model": "trained_large_two_tower_ml32m",
+  "training_performed": true,
+  "pretrained_model_used": false,
+  "dataset": "MovieLens32M",
+  "architecture": "Separate ID Embedding(256) + [Linear(256,512),ReLU,Linear(512,512),ReLU,Linear(512,256)] residual towers",
+  "parameter_count": 63256576,
+  "training_config": {
+    "source_data": "data/recsys_ml32m/gts_source",
+    "query_records": "data/recsys_ml32m/gts_source/query_records.json",
+    "out": "data/recsys_ml32m/gts_twotower_large",
+    "device": "cuda:0",
+    "dimension": 256,
+    "hidden": 512,
+    "batch": 8192,
+    "epochs": 15,
+    "negatives": 16,
+    "learning_rate": 0.002,
+    "regularization": 0.0001,
+    "max_training_seconds": 900.0,
+    "patience": 4,
+    "seed": 42,
+    "defer_export": true,
+    "export_only": false,
+    "model": "large_residual_two_tower",
+    "n_users": 193549,
+    "n_items": 49441,
+    "training_positive_interactions": 15141318,
+    "parameter_count": 63256576,
+    "architecture": "Separate ID Embedding(256) + [Linear(256,512),ReLU,Linear(512,512),ReLU,Linear(512,256)] residual towers",
+    "source_hashes": {
+      "training_split.npz": {
+        "sha256": "2c34b51b7da1c5434f6f444cb2e625b9faf7606f61a2b392ac07ebcd8b8ce3e6",
+        "md5": "eecc95589afbfca034e62d0a09e1cdd3",
+        "bytes": 63096339
+      },
+      "item_ids.npy": {
+        "sha256": "c630225cb187f69cf3908a6ab559d36fe9e9452cba83dbf918799481fbc0b42b",
+        "md5": "fb05d1f71cdb8fdd7e0438e6a5a467eb",
+        "bytes": 197892
+      },
+      "raw_user_ids.npy": {
+        "sha256": "d9b2652479b4df3e3a22f5f25894fc5c0c13e744cb336bcb2047dbededecd4a7",
+        "md5": "5d9fd51efa84d6b0a95d13d8e5e38d39",
+        "bytes": 774324
+      },
+      "train_item_counts.npy": {
+        "sha256": "c53db2a9cf234243343aa18d02e9a473f388690e0bd4d8f755211b2db384cfcb",
+        "md5": "0269ba4a77008057db5c7ef550a6805b",
+        "bytes": 395656
+      },
+      "query_records.json": {
+        "sha256": "244ab39253995de23fe5612a6dcd74f263d02f37057f2fd515d9ffcdf48df136",
+        "md5": "3b30a21f920fe7fd970f6874445a0efa",
+        "bytes": 78874783
+      },
+      "manifest.json": {
+        "sha256": "411364468772aa571a4872e15ebcc111cf14b54aef2188b8e4684ecded1bd00f",
+        "md5": "b406855c7af77f7a752ce27e707a67b5",
+        "bytes": 3661
+      }
+    },
+    "query_records_sha256": "244ab39253995de23fe5612a6dcd74f263d02f37057f2fd515d9ffcdf48df136",
+    "fresh_random_initialization": true,
+    "pretrained_or_source_weights_used": false,
+    "selection": "max model_validation nDCG10 only; no test evaluation during training",
+    "loss": "BPR16 uniform negatives, train-positive rejection; mean softplus(-margin) + regularization times sum of mean squared user/positive/negative output norms",
+    "tf32_allowed": false,
+    "torch": "2.9.1+cu128",
+    "host": "research-worker",
+    "gpu": "NVIDIA L40",
+    "initial_model_validation": {
+      "n_queries": 500,
+      "recall_at_1": 0.0,
+      "recall_at_10": 0.0,
+      "recall_at_100": 0.002,
+      "ndcg_at_10": 0.0
+    }
+  },
+  "source_hashes": {
+    "training_split.npz": {
+      "sha256": "2c34b51b7da1c5434f6f444cb2e625b9faf7606f61a2b392ac07ebcd8b8ce3e6",
+      "md5": "eecc95589afbfca034e62d0a09e1cdd3",
+      "bytes": 63096339
+    },
+    "item_ids.npy": {
+      "sha256": "c630225cb187f69cf3908a6ab559d36fe9e9452cba83dbf918799481fbc0b42b",
+      "md5": "fb05d1f71cdb8fdd7e0438e6a5a467eb",
+      "bytes": 197892
+    },
+    "raw_user_ids.npy": {
+      "sha256": "d9b2652479b4df3e3a22f5f25894fc5c0c13e744cb336bcb2047dbededecd4a7",
+      "md5": "5d9fd51efa84d6b0a95d13d8e5e38d39",
+      "bytes": 774324
+    },
+    "train_item_counts.npy": {
+      "sha256": "c53db2a9cf234243343aa18d02e9a473f388690e0bd4d8f755211b2db384cfcb",
+      "md5": "0269ba4a77008057db5c7ef550a6805b",
+      "bytes": 395656
+    },
+    "query_records.json": {
+      "sha256": "244ab39253995de23fe5612a6dcd74f263d02f37057f2fd515d9ffcdf48df136",
+      "md5": "3b30a21f920fe7fd970f6874445a0efa",
+      "bytes": 78874783
+    },
+    "manifest.json": {
+      "sha256": "411364468772aa571a4872e15ebcc111cf14b54aef2188b8e4684ecded1bd00f",
+      "md5": "b406855c7af77f7a752ce27e707a67b5",
+      "bytes": 3661
+    }
+  },
+  "query_records_sha256": "244ab39253995de23fe5612a6dcd74f263d02f37057f2fd515d9ffcdf48df136",
+  "metric": "inner_product",
+  "normalization": "NONE: raw learned dot-product scores",
+  "dtype": "float32",
+  "embedding_dim": 256,
+  "counts": {
+    "items": 49441,
+    "training_users": 193549,
+    "queries": 6000,
+    "validation": 1000,
+    "test": 5000
+  },
+  "item_norms": {
+    "min": 1.9235228300094604,
+    "max": 5.959033489227295,
+    "mean": 3.0734221935272217,
+    "std": 0.7022321820259094,
+    "p05": 2.1039140224456787,
+    "p95": 4.226870059967041
+  },
+  "query_norms": {
+    "min": 2.7853946685791016,
+    "max": 9.62180233001709,
+    "mean": 4.634697914123535,
+    "std": 0.6321001648902893,
+    "p05": 3.7624270915985107,
+    "p95": 5.695230484008789
+  },
+  "filtering": "all rated warm catalog items with timestamp strictly before each target time",
+  "index_ids": "zero-based catalog row; item_ids.npy maps to original movieId",
+  "qrels_format": "query row -> catalog target row ->1.0; generated at model export",
+  "seen_format": "query row -> sorted unique zero-based catalog rows; query_records carries per-record seen lists",
+  "model_selection": {
+    "best_epoch": 7,
+    "best_model_validation_ndcg10": 0.04963788631673343,
+    "stop_reason": "early_stopping",
+    "training_seconds": 721.9839950649766,
+    "test_used_for_selection": false,
+    "parameter_count": 63256576,
+    "checkpoint_sha256": "adff4e18cbac0d2b319da45779ccfd7573b34f452ba63b8f05766395e330aa65"
+  },
+  "checkpoint_sha256": "adff4e18cbac0d2b319da45779ccfd7573b34f452ba63b8f05766395e330aa65",
+  "notes": [
+    "Fresh random initialization on GTS training positives; unchanged architecture, BPR16 and negative filtering.",
+    "Larger hidden layers and item/user dimension change capacity and compute together.",
+    "Modeldev alone selects checkpoint; export/test occurs only by explicit export-only call.",
+    "MLP uses frozen user-ID factors; unlike SASRec it does not encode newer query-time positive history."
+  ],
+  "torch": "2.9.1+cu128",
+  "host": "research-worker",
+  "artifacts": {
+    "best_state.pt": {
+      "sha256": "adff4e18cbac0d2b319da45779ccfd7573b34f452ba63b8f05766395e330aa65",
+      "md5": "a9ff3627e9326a47491c6dd08cd2075c",
+      "bytes": 253031477
+    },
+    "embeddings.npy": {
+      "sha256": "4f1116fffc2d500db8248d6d07640881f0354e26d28e03284cc9da5c8d7c1154",
+      "md5": "61eb4df247c0519165742762f3c3bdb0",
+      "bytes": 50627712
+    },
+    "exact_filtered_top100.npy": {
+      "sha256": "4c39183a26fe45d02f3e15716d506956a16314b1b1ef29c6ae8e86e808e80ed1",
+      "md5": "933f9c3a91c2f71c37f7dd0c98a8ac40",
+      "bytes": 4800128
+    },
+    "item_ids.npy": {
+      "sha256": "c630225cb187f69cf3908a6ab559d36fe9e9452cba83dbf918799481fbc0b42b",
+      "md5": "fb05d1f71cdb8fdd7e0438e6a5a467eb",
+      "bytes": 197892
+    },
+    "model_reference.json": {
+      "sha256": "200517b9c63ef75c76505a2777f746eb29eb69f6e391082f622b0d54e3ed4dee",
+      "md5": "9e328421f3631f5e864255de98c36240",
+      "bytes": 1620
+    },
+    "model_selection.json": {
+      "sha256": "bb1fa2bf4c80a70553e628a3aca7b4e5b83c3862a42dc286dafac9fe80571518",
+      "md5": "29e38322817cf8320e640bad84258eed",
+      "bytes": 311
+    },
+    "popularity_top100.npy": {
+      "sha256": "1e28bb000e1c2e8c0ebcf4144413a65e416750c6bd026e7ecf8c9b379baf4b54",
+      "md5": "f3baed8337db99654a8ff66cfb51dfc2",
+      "bytes": 4800128
+    },
+    "qrels.json": {
+      "sha256": "e26dce1ac599925e96f5078a8873b41f87b3cc3e7ee6e5eb982791a82c7875d6",
+      "md5": "40691a1c3a7865c96e50dbec66c46b82",
+      "bytes": 200250
+    },
+    "queries.npy": {
+      "sha256": "93a3484d5cd52965a27fd5600fd3fd0c1ba2359cf47b035c7043f1e5c98562cd",
+      "md5": "ae00615ccc3d0d4cd5a2201b7e1e04ac",
+      "bytes": 6144128
+    },
+    "query_ids.npy": {
+      "sha256": "f9f6ade2afd5cb38ae7f025ddc999505867da534d4c625ca2a85f7eafce852c0",
+      "md5": "5ebc9748b4cdc5762aeacccbe3b0c951",
+      "bytes": 408128
+    },
+    "query_records.json": {
+      "sha256": "244ab39253995de23fe5612a6dcd74f263d02f37057f2fd515d9ffcdf48df136",
+      "md5": "3b30a21f920fe7fd970f6874445a0efa",
+      "bytes": 78874783
+    },
+    "raw_user_ids.npy": {
+      "sha256": "d9b2652479b4df3e3a22f5f25894fc5c0c13e744cb336bcb2047dbededecd4a7",
+      "md5": "5d9fd51efa84d6b0a95d13d8e5e38d39",
+      "bytes": 774324
+    },
+    "seen.json": {
+      "sha256": "e06aa9c0c5b28539976db3e10f57a6e4829467a98fceb0fa59eade3aacd2846a",
+      "md5": "230f466e47691da195cc152fe12b18b2",
+      "bytes": 36117106
+    },
+    "splits.npy": {
+      "sha256": "360c481413d36476701d4f4456039ad91d8d18101ee79b4f61deb356a3fc4b51",
+      "md5": "baa8868cf615d75651a8f2e991ee46f6",
+      "bytes": 240128
+    },
+    "targets.npy": {
+      "sha256": "5854466cdd2ebad917aba5b0c66153fb4bf671cf1f0f11f49b43977f64a27cc8",
+      "md5": "07d1b4905347a647d2bf5580ac10a169",
+      "bytes": 48128
+    },
+    "train_item_counts.npy": {
+      "sha256": "c53db2a9cf234243343aa18d02e9a473f388690e0bd4d8f755211b2db384cfcb",
+      "md5": "0269ba4a77008057db5c7ef550a6805b",
+      "bytes": 395656
+    },
+    "training_complete.json": {
+      "sha256": "f34cb614c08a7b2cc0651f895c21b99b30aac132984aed9bd10985edff8dda2a",
+      "md5": "eacd65f7a305a1e790489491d2646e34",
+      "bytes": 426
+    },
+    "training_config.json": {
+      "sha256": "1ec2df80bce47e5313c5dd1ebdffdde93255457dd3a062a79eabfbd9530d8ebc",
+      "md5": "379ad64c0c8625662773cbbe4e2c8cf2",
+      "bytes": 2581
+    },
+    "training_log.jsonl": {
+      "sha256": "fa3545ee573d8d47ef7a46eda597dfed41270b0d05eed95acdcabe6f0efaf079",
+      "md5": "62ea45ef2d7f93668a2f31ebd9b3b577",
+      "bytes": 4458
+    }
+  },
+  "protocol": "global_temporal",
+  "cutoff_timestamp": 1641766990
+}

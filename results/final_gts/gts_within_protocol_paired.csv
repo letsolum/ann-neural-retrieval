@@ -1,0 +1,22 @@
+protocol,candidate,reference,metric,delta,ci95_low,ci95_high,n_queries
+old_per_user,SASRec-4,SASRec-2,recall_at_10,0.0084,-0.0006,0.0174,5000
+old_per_user,SASRec-4,SASRec-2,recall_at_100,0.0132,0.0032,0.023,5000
+old_per_user,SASRec-4,SASRec-2,ndcg_at_10,0.0050172926389031045,7.22823513773052e-05,0.009861330363391258,5000
+old_per_user,SASRec-4,ALS,recall_at_10,0.0736,0.0614,0.0858,5000
+old_per_user,SASRec-4,ALS,recall_at_100,0.132,0.1164,0.14720499999999997,5000
+old_per_user,SASRec-4,ALS,ndcg_at_10,0.041635607257305786,0.03442401184145078,0.048730392758501655,5000
+old_per_user,SASRec-4,Two-tower MLP,recall_at_10,0.096,0.084,0.10800499999999998,5000
+old_per_user,SASRec-4,Two-tower MLP,recall_at_100,0.198,0.18319,0.2138,5000
+old_per_user,SASRec-4,Two-tower MLP,ndcg_at_10,0.05366313424317755,0.04608939395514413,0.06097793885530037,5000
+old_per_user,SASRec-4,Two-tower large,recall_at_10,0.0742,0.062,0.08660999999999994,5000
+old_per_user,SASRec-4,Two-tower large,recall_at_100,0.1174,0.1032,0.1322,5000
+old_per_user,SASRec-4,Two-tower large,ndcg_at_10,0.043931824365378035,0.03658812966674866,0.0511711601244627,5000
+old_per_user,SASRec-4,Popularity,recall_at_10,0.1346,0.1218,0.1464,5000
+old_per_user,SASRec-4,Popularity,recall_at_100,0.3428,0.3266,0.3584,5000
+old_per_user,SASRec-4,Popularity,ndcg_at_10,0.07192973295383621,0.06426913493823885,0.07915400510272078,5000
+global_temporal,SASRec-4,Popularity,recall_at_10,0.0628,0.053,0.0726,5000
+global_temporal,SASRec-4,Popularity,recall_at_100,0.1798,0.164,0.1948,5000
+global_temporal,SASRec-4,Popularity,ndcg_at_10,0.035609402484536326,0.030021058362850604,0.04162859836798539,5000
+global_temporal,Two-tower large,Popularity,recall_at_10,0.034,0.0266,0.0414,5000
+global_temporal,Two-tower large,Popularity,recall_at_100,0.1246,0.11259000000000001,0.137,5000
+global_temporal,Two-tower large,Popularity,ndcg_at_10,0.01919398350007167,0.014842786327878417,0.02355800975841665,5000

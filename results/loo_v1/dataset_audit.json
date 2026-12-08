@@ -1,0 +1,52 @@
+{
+  "raw_ratings": 32000204,
+  "raw_users": 200948,
+  "raw_items": 84432,
+  "positive_ratings_ge4": 15938231,
+  "retained_users": 198361,
+  "training_positive_interactions": 15422519,
+  "catalog_items_train_only": 54596,
+  "strict_train_before_val_all": true,
+  "strict_val_before_test_all": true,
+  "cold_validation_targets": 209,
+  "cold_test_targets": 243,
+  "validation_catalog_coverage": 0.9989463654649856,
+  "test_catalog_coverage": 0.998774960803787,
+  "positive_duplicate_user_item_pairs_train": 0,
+  "timestamp_tie_policy": "Targets: lowest movieId at each of last2 DISTINCT positive timestamps. Train strictly before val timestamp; other same-time ratings never moved into train.",
+  "notes": [
+    "Per-user temporal split, NOT a global chronological deployment simulation.",
+    "Positive threshold >=4 is fixed; full rated history is used only for seen filtering.",
+    "Catalog derives only from retained-user training positives; cold held-out targets excluded with coverage reported.",
+    "All retained users have >=5 positive ratings, >=3 distinct positive timestamps and >=3 strictly earlier training positives."
+  ],
+  "query_groups": {
+    "requested_counts": {
+      "model_validation": 500,
+      "validation": 1000,
+      "test": 5000
+    },
+    "actual_counts": {
+      "model_validation": 500,
+      "validation": 1000,
+      "test": 5000
+    },
+    "disjoint_users": true,
+    "target_already_seen_excluded": {
+      "model_validation": 0,
+      "validation": 0,
+      "test": 0
+    },
+    "sampling": "Seeded user permutation; modeldev first val-warm users, ANNdev next val-warm users, test next test-warm users. Exclude target-already-seen after sampling."
+  },
+  "ratings_source": {
+    "official_url": "https://files.grouplens.org/datasets/movielens/ml-32m.zip",
+    "mirror_repo": "hazemessam/ml-32m",
+    "mirror_revision": "42dc8193d723e5de13316f4b663ee5024d87f573",
+    "official_ratings_md5_expected": "cf12b74f9ad4b94a011f079e26d4270a",
+    "official_md5_verified": true,
+    "sha256": "91159850e41ee59c86231165a688709647e2726cab2e7ba9faf04001bd5261ee",
+    "md5": "cf12b74f9ad4b94a011f079e26d4270a",
+    "bytes": 877076222
+  }
+}

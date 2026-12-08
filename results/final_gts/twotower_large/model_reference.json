@@ -1,0 +1,52 @@
+{
+  "model": "trained_large_two_tower_ml32m",
+  "all_queries": 6000,
+  "exact": {
+    "validation": {
+      "n_queries": 1000,
+      "recall_at_1": 0.015,
+      "recall_at_10": 0.073,
+      "recall_at_100": 0.3,
+      "ndcg_at_10": 0.0406421785479924
+    },
+    "test": {
+      "n_queries": 5000,
+      "recall_at_1": 0.0146,
+      "recall_at_10": 0.07,
+      "recall_at_100": 0.2834,
+      "ndcg_at_10": 0.03785806616875433
+    }
+  },
+  "popularity": {
+    "validation": {
+      "n_queries": 1000,
+      "recall_at_1": 0.01,
+      "recall_at_10": 0.042,
+      "recall_at_100": 0.171,
+      "ndcg_at_10": 0.02260713297676047
+    },
+    "test": {
+      "n_queries": 5000,
+      "recall_at_1": 0.0066,
+      "recall_at_10": 0.036,
+      "recall_at_100": 0.1588,
+      "ndcg_at_10": 0.018664082668682667
+    }
+  },
+  "model_selection": {
+    "best_epoch": 7,
+    "best_model_validation_ndcg10": 0.04963788631673343,
+    "stop_reason": "early_stopping",
+    "training_seconds": 721.9839950649766,
+    "test_used_for_selection": false,
+    "parameter_count": 63256576,
+    "checkpoint_sha256": "adff4e18cbac0d2b319da45779ccfd7573b34f452ba63b8f05766395e330aa65"
+  },
+  "parameter_count": 63256576,
+  "notes": [
+    "Fresh random initialization on GTS training positives; unchanged architecture, BPR16 and negative filtering.",
+    "Larger hidden layers and item/user dimension change capacity and compute together.",
+    "Modeldev alone selects checkpoint; export/test occurs only by explicit export-only call.",
+    "MLP uses frozen user-ID factors; unlike SASRec it does not encode newer query-time positive history."
+  ]
+}

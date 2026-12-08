@@ -1,0 +1,90 @@
+{
+  "model": "sasrec_sampled_softmax_ml32m",
+  "query_counts": {
+    "model_selection_validation": 500,
+    "ann_validation": 1000,
+    "test": 5000
+  },
+  "best_epoch": 10,
+  "best_model_validation_ndcg_at_10": 0.11383651818797746,
+  "initial_model_validation": {
+    "n_queries": 500,
+    "recall_at_1": 0.0,
+    "recall_at_10": 0.0,
+    "recall_at_100": 0.0,
+    "ndcg_at_10": 0.0
+  },
+  "stop_reason": "early_stopping",
+  "processed_epochs": 14.0,
+  "baseline_comparison": [
+    {
+      "metric": "recall_at_10",
+      "n_test_queries": 5000,
+      "trained_model": 0.1874,
+      "model": "sasrec_sampled_softmax_ml32m",
+      "train_popularity": 0.0528,
+      "delta": 0.1346,
+      "delta_ci95_low": 0.1218,
+      "delta_ci95_high": 0.1464,
+      "delta_percentage_points": 13.459999999999999,
+      "relative_improvement": 2.5492424242424243,
+      "paired_ci_excludes_zero_in_positive_direction": true
+    },
+    {
+      "metric": "recall_at_100",
+      "n_test_queries": 5000,
+      "trained_model": 0.5736,
+      "model": "sasrec_sampled_softmax_ml32m",
+      "train_popularity": 0.2308,
+      "delta": 0.3428,
+      "delta_ci95_low": 0.3266,
+      "delta_ci95_high": 0.3584,
+      "delta_percentage_points": 34.28,
+      "relative_improvement": 1.48526863084922,
+      "paired_ci_excludes_zero_in_positive_direction": true
+    },
+    {
+      "metric": "ndcg_at_10",
+      "n_test_queries": 5000,
+      "trained_model": 0.10044761063460485,
+      "model": "sasrec_sampled_softmax_ml32m",
+      "train_popularity": 0.02851787768076864,
+      "delta": 0.07192973295383621,
+      "delta_ci95_low": 0.06426913493823885,
+      "delta_ci95_high": 0.07915400510272078,
+      "delta_percentage_points": 7.192973295383622,
+      "relative_improvement": 2.522268092984453,
+      "paired_ci_excludes_zero_in_positive_direction": true
+    }
+  ],
+  "reference_agreement": {
+    "recall_at_10": {
+      "exact_delta_from_reference": 0.0,
+      "popularity_delta_from_reference": 0.0
+    },
+    "recall_at_100": {
+      "exact_delta_from_reference": 0.0,
+      "popularity_delta_from_reference": 0.0
+    },
+    "ndcg_at_10": {
+      "exact_delta_from_reference": 0.0,
+      "popularity_delta_from_reference": 0.0
+    }
+  },
+  "statistics": {
+    "method": "paired percentile bootstrap over identical test users",
+    "resamples": 2000,
+    "seed": 42,
+    "confidence": 0.95,
+    "multiple_comparisons_adjusted": false,
+    "scope": "Fixed trained checkpoint; intervals do not include training-seed uncertainty."
+  },
+  "notes": [
+    "Checkpoint selection uses model-validation users only; ANN tuning uses a separate validation group.",
+    "Test queries are excluded from checkpoint selection and ANN tuning.",
+    "Popularity counts training-positive interactions only. Both methods exclude the same full rated histories.",
+    "Comparison uses exact model scores before ANN approximation.",
+    "Training objective follows training_config.json; plotted means are weighted by processed examples.",
+    "An epoch interrupted by the time budget is shown at its actual processed fraction."
+  ]
+}

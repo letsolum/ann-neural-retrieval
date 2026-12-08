@@ -1,0 +1,260 @@
+{
+  "created_utc": "2026-12-08T17:15:38.360785+00:00",
+  "model": "trained_large_two_tower_ml32m",
+  "training_performed": true,
+  "pretrained_model_used": false,
+  "dataset": "MovieLens32M",
+  "architecture": "Separate ID Embedding(256) + [Linear(256,512),ReLU,Linear(512,512),ReLU,Linear(512,256)] residual towers",
+  "parameter_count": 65808128,
+  "training_config": {
+    "source_data": "data/recsys_ml32m/twotower",
+    "query_records": "data/recsys_ml32m/evaluation_v3/query_records.json",
+    "out": "data/recsys_ml32m/twotower_large",
+    "device": "cuda:0",
+    "dimension": 256,
+    "hidden": 512,
+    "batch": 8192,
+    "epochs": 15,
+    "negatives": 16,
+    "learning_rate": 0.002,
+    "regularization": 0.0001,
+    "max_training_seconds": 900.0,
+    "patience": 4,
+    "seed": 42,
+    "defer_export": true,
+    "export_only": false,
+    "model": "large_residual_two_tower",
+    "n_users": 198361,
+    "n_items": 54596,
+    "training_positive_interactions": 15422519,
+    "parameter_count": 65808128,
+    "architecture": "Separate ID Embedding(256) + [Linear(256,512),ReLU,Linear(512,512),ReLU,Linear(512,256)] residual towers",
+    "source_hashes": {
+      "training_split.npz": {
+        "sha256": "75835aa38965bfc8cd13088913ca9ce66f97a934fe1debf7d9b3c326f72bcbae",
+        "md5": "118f76834050ddd782b5898a6427bd08",
+        "bytes": 64567184
+      },
+      "item_ids.npy": {
+        "sha256": "bf2a9a89937eee12312661dbda5d4cf038ad2ed08621220610135ed75ef83a45",
+        "md5": "a2f54c187055c44904cb41ef2afe4856",
+        "bytes": 218512
+      },
+      "raw_user_ids.npy": {
+        "sha256": "a053d8d705ac43a8f81e86d8863091612789e55c7b3c35b96fc0c6c07b73ac23",
+        "md5": "ab546f7047738c83f2c06c89e4f9940a",
+        "bytes": 793572
+      },
+      "train_item_counts.npy": {
+        "sha256": "12f1279ebdcbc2930b028e091e521ce1a81bb175f564dfed07aa956bb42f99b5",
+        "md5": "6247a155a3b792367683b389cd55a08e",
+        "bytes": 436896
+      },
+      "query_records.json": {
+        "sha256": "00a8ab371c43adcb91eaa0f80810ed0c45b8667a5e96df64789b2b897ec02d6b",
+        "md5": "ff2d40eee86de4fdca1114b1a0c501dd",
+        "bytes": 15218012
+      },
+      "manifest.json": {
+        "sha256": "703d4940649ec58fdab53d7ff7ab83e83099670b85b0fc7ce0b299924ea1161b",
+        "md5": "4dcf51d1a6ea5a59f3dbd900706ff448",
+        "bytes": 8244
+      }
+    },
+    "query_records_sha256": "50d42ccc24d4291b96d71d68c4a3dba5ba047822f9e72b7f3c267caf66904fd1",
+    "fresh_random_initialization": true,
+    "pretrained_or_source_weights_used": false,
+    "selection": "max model_validation nDCG10 only; no test evaluation during training",
+    "loss": "BPR16 uniform negatives, train-positive rejection; mean softplus(-margin) + regularization times sum of mean squared user/positive/negative output norms",
+    "tf32_allowed": false,
+    "torch": "2.9.1+cu128",
+    "host": "research-worker",
+    "gpu": "NVIDIA L40",
+    "initial_model_validation": {
+      "n_queries": 500,
+      "recall_at_1": 0.0,
+      "recall_at_10": 0.0,
+      "recall_at_100": 0.002,
+      "ndcg_at_10": 0.0
+    }
+  },
+  "source_hashes": {
+    "training_split.npz": {
+      "sha256": "75835aa38965bfc8cd13088913ca9ce66f97a934fe1debf7d9b3c326f72bcbae",
+      "md5": "118f76834050ddd782b5898a6427bd08",
+      "bytes": 64567184
+    },
+    "item_ids.npy": {
+      "sha256": "bf2a9a89937eee12312661dbda5d4cf038ad2ed08621220610135ed75ef83a45",
+      "md5": "a2f54c187055c44904cb41ef2afe4856",
+      "bytes": 218512
+    },
+    "raw_user_ids.npy": {
+      "sha256": "a053d8d705ac43a8f81e86d8863091612789e55c7b3c35b96fc0c6c07b73ac23",
+      "md5": "ab546f7047738c83f2c06c89e4f9940a",
+      "bytes": 793572
+    },
+    "train_item_counts.npy": {
+      "sha256": "12f1279ebdcbc2930b028e091e521ce1a81bb175f564dfed07aa956bb42f99b5",
+      "md5": "6247a155a3b792367683b389cd55a08e",
+      "bytes": 436896
+    },
+    "query_records.json": {
+      "sha256": "00a8ab371c43adcb91eaa0f80810ed0c45b8667a5e96df64789b2b897ec02d6b",
+      "md5": "ff2d40eee86de4fdca1114b1a0c501dd",
+      "bytes": 15218012
+    },
+    "manifest.json": {
+      "sha256": "703d4940649ec58fdab53d7ff7ab83e83099670b85b0fc7ce0b299924ea1161b",
+      "md5": "4dcf51d1a6ea5a59f3dbd900706ff448",
+      "bytes": 8244
+    }
+  },
+  "query_records_sha256": "50d42ccc24d4291b96d71d68c4a3dba5ba047822f9e72b7f3c267caf66904fd1",
+  "metric": "inner_product",
+  "normalization": "NONE: raw learned dot-product scores",
+  "dtype": "float32",
+  "embedding_dim": 256,
+  "counts": {
+    "items": 54596,
+    "training_users": 198361,
+    "queries": 6000,
+    "validation": 1000,
+    "test": 5000
+  },
+  "item_norms": {
+    "min": 1.7445547580718994,
+    "max": 6.1982316970825195,
+    "mean": 2.935103416442871,
+    "std": 0.9788966178894043,
+    "p05": 1.8693780899047852,
+    "p95": 4.674246311187744
+  },
+  "query_norms": {
+    "min": 2.741090774536133,
+    "max": 8.015151977539062,
+    "mean": 4.04714822769165,
+    "std": 0.5874054431915283,
+    "p05": 3.2143959999084473,
+    "p95": 5.0066423416137695
+  },
+  "filtering": "all ratings strictly before each query timestamp, regardless of rating value",
+  "index_ids": "zero-based catalog row, item_ids.npy maps to original movieId",
+  "qrels_format": "query row -> catalog row -> 1.0",
+  "seen_format": "query row -> sorted unique catalog rows",
+  "model_selection": {
+    "best_epoch": 13,
+    "best_model_validation_ndcg10": 0.06590060907091493,
+    "stop_reason": "training_time_budget",
+    "training_seconds": 900.0511491399957,
+    "test_used_for_selection": false,
+    "parameter_count": 65808128,
+    "checkpoint_sha256": "120faabdef7cedd0f5b15c1b303c5794b139ce5cda82a08bc2cc18c269db3d1a"
+  },
+  "checkpoint_sha256": "120faabdef7cedd0f5b15c1b303c5794b139ce5cda82a08bc2cc18c269db3d1a",
+  "notes": [
+    "Fresh random initialization; same training positives/objective/negative sampling as smaller MLP.",
+    "Larger hidden layers and item/user dimension change capacity and compute together.",
+    "Modeldev alone selects checkpoint; export/test occurs only by explicit export-only call.",
+    "MLP uses frozen user-ID factors; unlike SASRec it does not encode newer query-time positive history."
+  ],
+  "torch": "2.9.1+cu128",
+  "host": "research-worker",
+  "artifacts": {
+    "best_state.pt": {
+      "sha256": "120faabdef7cedd0f5b15c1b303c5794b139ce5cda82a08bc2cc18c269db3d1a",
+      "md5": "b5781b42d23fafaae3c58911e2842b45",
+      "bytes": 263237685
+    },
+    "embeddings.npy": {
+      "sha256": "3e671db1fab482bcd0cca2aaf469714e01eb383e8a5f2c385d97da6f93b1aa9a",
+      "md5": "46e245c19ab2ec6034be0f82048d4313",
+      "bytes": 55906432
+    },
+    "exact_filtered_top100.npy": {
+      "sha256": "82739f42083e4acc49856dcf2d614d89ea83a45556ef94e02c2d687c8ebf5292",
+      "md5": "67727a144201469db7e0d5485bda3467",
+      "bytes": 4800128
+    },
+    "item_ids.npy": {
+      "sha256": "bf2a9a89937eee12312661dbda5d4cf038ad2ed08621220610135ed75ef83a45",
+      "md5": "a2f54c187055c44904cb41ef2afe4856",
+      "bytes": 218512
+    },
+    "model_reference.json": {
+      "sha256": "50e17d2bc43bae656a08f66c2a157c2812ad944b6f0728b32cc800795a0495cd",
+      "md5": "3e5f4196d3779c2915c61b9ba69faffa",
+      "bytes": 1621
+    },
+    "model_selection.json": {
+      "sha256": "0f025e794556ef18608feb8fc259dca1b94849aae42672abd3720a108ad53cc3",
+      "md5": "2a68b363615975b59cda421eb83af8de",
+      "bytes": 318
+    },
+    "popularity_top100.npy": {
+      "sha256": "6c406393a06575ec523ef0010a182d1ee1101ffe82b634079fea5821933ce1cf",
+      "md5": "67623ede511ee7e9a0ee4e1c56deb41e",
+      "bytes": 4800128
+    },
+    "qrels.json": {
+      "sha256": "9e33a661c012d328eeeca28a31a60bfb9a9a8296c4149f35e3219303cdcc6e7b",
+      "md5": "a03d4cc28cca0db9644608a1c625d0a8",
+      "bytes": 196596
+    },
+    "queries.npy": {
+      "sha256": "87315d8682b374e496ff575b91cc4bdac1bf31c2edf94220cf50078bff8b2adc",
+      "md5": "ab82d11dd5b690a68387f1cad5edf98e",
+      "bytes": 6144128
+    },
+    "query_ids.npy": {
+      "sha256": "22704150625dca7bceecfe4fae4e719c05e8fd4920aa828c1e8f1e35836a3120",
+      "md5": "c19004e93bc7c9f91727e5f68018e1e8",
+      "bytes": 408128
+    },
+    "query_records.json": {
+      "sha256": "50d42ccc24d4291b96d71d68c4a3dba5ba047822f9e72b7f3c267caf66904fd1",
+      "md5": "219e405481ac1def35e05e0cf78db95b",
+      "bytes": 8387100
+    },
+    "raw_user_ids.npy": {
+      "sha256": "a053d8d705ac43a8f81e86d8863091612789e55c7b3c35b96fc0c6c07b73ac23",
+      "md5": "ab546f7047738c83f2c06c89e4f9940a",
+      "bytes": 793572
+    },
+    "seen.json": {
+      "sha256": "c3104a8ff21affe0673957cf84d59de71fdfba70440f0c44a9013b720e5deaf7",
+      "md5": "e8223f34f93ef6029d1ad8b7b68e6906",
+      "bytes": 9599551
+    },
+    "splits.npy": {
+      "sha256": "360c481413d36476701d4f4456039ad91d8d18101ee79b4f61deb356a3fc4b51",
+      "md5": "baa8868cf615d75651a8f2e991ee46f6",
+      "bytes": 240128
+    },
+    "targets.npy": {
+      "sha256": "ed793164385a13a95db97eeb7d10f2a7064a0fe235e93481bfc5dfd1e2564931",
+      "md5": "6b30f0ddc684c874929bb68352214e03",
+      "bytes": 48128
+    },
+    "train_item_counts.npy": {
+      "sha256": "12f1279ebdcbc2930b028e091e521ce1a81bb175f564dfed07aa956bb42f99b5",
+      "md5": "6247a155a3b792367683b389cd55a08e",
+      "bytes": 436896
+    },
+    "training_complete.json": {
+      "sha256": "6846782fceae5e52c59a908302ae0bf22a51c22c53273748a7b04722b3f45602",
+      "md5": "76cbb67330b2b21c77621cdef7db03e2",
+      "bytes": 433
+    },
+    "training_config.json": {
+      "sha256": "dbc1e685f3f4405c74349e60660d7c076403159199ec1841989300b3791422a6",
+      "md5": "c5d25a4b960d9516e2de93ab3e874bd1",
+      "bytes": 2590
+    },
+    "training_log.jsonl": {
+      "sha256": "21a255c5a698f838ddf9992513f0bcf3f8994ddc8effb9c03ede3b5e0ef833fe",
+      "md5": "8a13e67475bf032bf61342e38e0c95c0",
+      "bytes": 5685
+    }
+  }
+}

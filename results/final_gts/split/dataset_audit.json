@@ -1,0 +1,42 @@
+{
+  "protocol": "global_temporal",
+  "raw_ratings": 32000204,
+  "positive_interactions": 15938231,
+  "selected_cutoff": {
+    "positive_timestamp_quantile": 0.95,
+    "quantile_method": "linear_then_integer_floor",
+    "cutoff_timestamp": 1641766990,
+    "cutoff_utc": "2022-01-09T22:23:10+00:00",
+    "training_positive_interactions": 15141318,
+    "training_users": 193549,
+    "training_items": 49441,
+    "training_users_under3_kept": 608,
+    "post_cut_positive_interactions": 796913,
+    "post_cut_cold_item_positive_interactions": 42083,
+    "post_cut_positive_users": 13879,
+    "post_cut_warm_positive_users": 13763,
+    "excluded_no_post_cut_positive": 186847,
+    "excluded_post_users_under3_train_positives": 7214,
+    "excluded_good_train_users_without_post_warm_positive": 116,
+    "excluded_selected_target_already_seen": 0,
+    "eligible_users": 6549,
+    "feasible": true,
+    "raw_users": 200948,
+    "excluded_no_positive_anytime": 222
+  },
+  "query_groups": {
+    "model_validation": 500,
+    "validation": 1000,
+    "test": 5000
+  },
+  "cold_context_omitted": {
+    "rated_events": 91975,
+    "positive_events": 22076,
+    "queries_with_cold_rated_context": 4616,
+    "queries_with_cold_positive_context": 3635
+  },
+  "train_all_positive_before_cutoff": true,
+  "low_activity_training_users_retained": true,
+  "all_targets_after_or_at_cutoff": true,
+  "target_absent_from_seen_and_positive_history": true
+}

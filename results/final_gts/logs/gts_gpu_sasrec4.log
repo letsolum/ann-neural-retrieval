@@ -1,0 +1,7 @@
+{"batch": 1, "mode": "device_resident", "qps": 1959.0693022039059}
+{"batch": 1, "mode": "transfer_inclusive", "qps": 1926.9280926798458}
+{"batch": 32, "mode": "device_resident", "qps": 33000.28347243503}
+{"batch": 32, "mode": "transfer_inclusive", "qps": 30819.001085291122}
+{"batch": 128, "mode": "device_resident", "qps": 53657.33780191642}
+{"batch": 128, "mode": "transfer_inclusive", "qps": 53484.93102182158}
+Complete: results/final_gts/gpu_sasrec4

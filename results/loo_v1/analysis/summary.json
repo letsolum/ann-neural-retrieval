@@ -1,0 +1,1624 @@
+{
+  "protocol": "Raw IP, full catalog, all seen items excluded; retrieve100 with history-aware overfetch; primary fidelity at10.",
+  "cross_model_matching": {
+    "hnsw": "M and efSearch",
+    "ivfflat": "nlist and nprobe",
+    "ivfpq": "subvector_dimension=d/m, bits, nlist, nprobe, rerank; m may differ",
+    "model_dimensions": {
+      "sasrec4": 128,
+      "twotower_large": 256
+    },
+    "interpretation": "Dimensions and query encoding differ; comparison is descriptive, not a causal model-family effect."
+  },
+  "shared_original_query_rows_and_split": true,
+  "models": {
+    "sasrec4": {
+      "complete": true,
+      "configurations": 43,
+      "invariants": {
+        "flat_matches_cpu_filtered_reference": true,
+        "identical_ivf_coarse_centroids": true,
+        "coarse_centroids_sha256": {
+          "ivfflat": "2b4a2f98c2d43b38335bd1f60258986f648f202425574e6a17f261055b319fdb",
+          "ivfpq_m8_b8": "2b4a2f98c2d43b38335bd1f60258986f648f202425574e6a17f261055b319fdb",
+          "ivfpq_m16_b8": "2b4a2f98c2d43b38335bd1f60258986f648f202425574e6a17f261055b319fdb"
+        },
+        "test_query_count": 5000,
+        "flat_test": {
+          "n_queries": 5000,
+          "n_timed_queries": 100,
+          "ann_recall_at_10": 1.0,
+          "ann_recall_at_100": 1.0,
+          "filtered_ann_recall_at_10": 1.0,
+          "filtered_ann_recall_at_100": 1.0,
+          "ndcg_at_10": 0.10044761063460485,
+          "relevance_recall_at_10": 0.1874,
+          "relevance_recall_at_100": 0.5736,
+          "judged_queries": 5000,
+          "returned_count_mean": 100.0,
+          "latency_mean_ms": 1.70716376,
+          "latency_p50_ms": 1.6336975,
+          "latency_p95_ms": 2.419736800000001,
+          "latency_mean_ms_repeats": [
+            1.8906261600000007,
+            1.6262226399999997,
+            1.6046424799999994
+          ]
+        },
+        "independent_model_reference": {
+          "available": true,
+          "top100_exact_rank_agreement": 0.999892,
+          "top100_set_recall": 1.0,
+          "queries_with_any_rank_difference": 27,
+          "note": "GPU/PyTorch and Faiss CPU may reorder float32 near-ties; quality tolerance is absolute1e-5.",
+          "test_metric_delta_cpu_minus_model": {
+            "ndcg_at_10": 0.0,
+            "relevance_recall_at_10": 0.0,
+            "relevance_recall_at_100": 0.0
+          },
+          "test_metrics_match_at_1e_5": true,
+          "reference_test": {
+            "n_queries": 5000,
+            "ndcg_at_10": 0.10044761063460485,
+            "relevance_recall_at_10": 0.1874,
+            "relevance_recall_at_100": 0.5736
+          }
+        },
+        "output_shortages": [
+          {
+            "model": "sasrec4",
+            "config": "ivfflat_nprobe256",
+            "test_output_less_than_10": 0,
+            "test_output_less_than_100": 0,
+            "test_unexpected_shortage": 0
+          },
+          {
+            "model": "sasrec4",
+            "config": "ivfflat_nprobe128",
+            "test_output_less_than_10": 0,
+            "test_output_less_than_100": 0,
+            "test_unexpected_shortage": 0
+          },
+          {
+            "model": "sasrec4",
+            "config": "ivfflat_nprobe64",
+            "test_output_less_than_10": 0,
+            "test_output_less_than_100": 0,
+            "test_unexpected_shortage": 0
+          },
+          {
+            "model": "sasrec4",
+            "config": "ivfflat_nprobe4",
+            "test_output_less_than_10": 0,
+            "test_output_less_than_100": 0,
+            "test_unexpected_shortage": 0
+          },
+          {
+            "model": "sasrec4",
+            "config": "ivfflat_nprobe16",
+            "test_output_less_than_10": 0,
+            "test_output_less_than_100": 0,
+            "test_unexpected_shortage": 0
+          },
+          {
+            "model": "sasrec4",
+            "config": "ivfflat_nprobe1",
+            "test_output_less_than_10": 0,
+            "test_output_less_than_100": 1774,
+            "test_unexpected_shortage": 1774
+          },
+          {
+            "model": "sasrec4",
+            "config": "hnsw_m16_efSearch512",
+            "test_output_less_than_10": 0,
+            "test_output_less_than_100": 0,
+            "test_unexpected_shortage": 0
+          },
+          {
+            "model": "sasrec4",
+            "config": "hnsw_m16_efSearch256",
+            "test_output_less_than_10": 0,
+            "test_output_less_than_100": 0,
+            "test_unexpected_shortage": 0
+          },
+          {
+            "model": "sasrec4",
+            "config": "hnsw_m16_efSearch128",
+            "test_output_less_than_10": 0,
+            "test_output_less_than_100": 0,
+            "test_unexpected_shortage": 0
+          },
+          {
+            "model": "sasrec4",
+            "config": "hnsw_m16_efSearch32",
+            "test_output_less_than_10": 0,
+            "test_output_less_than_100": 1,
+            "test_unexpected_shortage": 1
+          },
+          {
+            "model": "sasrec4",
+            "config": "hnsw_m16_efSearch64",
+            "test_output_less_than_10": 0,
+            "test_output_less_than_100": 0,
+            "test_unexpected_shortage": 0
+          },
+          {
+            "model": "sasrec4",
+            "config": "hnsw_m16_efSearch16",
+            "test_output_less_than_10": 0,
+            "test_output_less_than_100": 24,
+            "test_unexpected_shortage": 24
+          },
+          {
+            "model": "sasrec4",
+            "config": "hnsw_m32_efSearch512",
+            "test_output_less_than_10": 0,
+            "test_output_less_than_100": 0,
+            "test_unexpected_shortage": 0
+          },
+          {
+            "model": "sasrec4",
+            "config": "hnsw_m32_efSearch256",
+            "test_output_less_than_10": 0,
+            "test_output_less_than_100": 0,
+            "test_unexpected_shortage": 0
+          },
+          {
+            "model": "sasrec4",
+            "config": "hnsw_m32_efSearch128",
+            "test_output_less_than_10": 0,
+            "test_output_less_than_100": 0,
+            "test_unexpected_shortage": 0
+          },
+          {
+            "model": "sasrec4",
+            "config": "hnsw_m32_efSearch32",
+            "test_output_less_than_10": 0,
+            "test_output_less_than_100": 1,
+            "test_unexpected_shortage": 1
+          },
+          {
+            "model": "sasrec4",
+            "config": "hnsw_m32_efSearch64",
+            "test_output_less_than_10": 0,
+            "test_output_less_than_100": 0,
+            "test_unexpected_shortage": 0
+          },
+          {
+            "model": "sasrec4",
+            "config": "hnsw_m32_efSearch16",
+            "test_output_less_than_10": 0,
+            "test_output_less_than_100": 11,
+            "test_unexpected_shortage": 11
+          },
+          {
+            "model": "sasrec4",
+            "config": "ivfpq_m8_b8_nprobe256_rerankFalse",
+            "test_output_less_than_10": 0,
+            "test_output_less_than_100": 0,
+            "test_unexpected_shortage": 0
+          },
+          {
+            "model": "sasrec4",
+            "config": "ivfpq_m8_b8_nprobe1_rerankTrue",
+            "test_output_less_than_10": 0,
+            "test_output_less_than_100": 1774,
+            "test_unexpected_shortage": 1774
+          },
+          {
+            "model": "sasrec4",
+            "config": "ivfpq_m8_b8_nprobe128_rerankTrue",
+            "test_output_less_than_10": 0,
+            "test_output_less_than_100": 0,
+            "test_unexpected_shortage": 0
+          },
+          {
+            "model": "sasrec4",
+            "config": "ivfpq_m8_b8_nprobe4_rerankTrue",
+            "test_output_less_than_10": 0,
+            "test_output_less_than_100": 0,
+            "test_unexpected_shortage": 0
+          },
+          {
+            "model": "sasrec4",
+            "config": "ivfpq_m8_b8_nprobe256_rerankTrue",
+            "test_output_less_than_10": 0,
+            "test_output_less_than_100": 0,
+            "test_unexpected_shortage": 0
+          },
+          {
+            "model": "sasrec4",
+            "config": "ivfpq_m8_b8_nprobe64_rerankFalse",
+            "test_output_less_than_10": 0,
+            "test_output_less_than_100": 0,
+            "test_unexpected_shortage": 0
+          },
+          {
+            "model": "sasrec4",
+            "config": "ivfpq_m8_b8_nprobe128_rerankFalse",
+            "test_output_less_than_10": 0,
+            "test_output_less_than_100": 0,
+            "test_unexpected_shortage": 0
+          },
+          {
+            "model": "sasrec4",
+            "config": "ivfpq_m8_b8_nprobe16_rerankTrue",
+            "test_output_less_than_10": 0,
+            "test_output_less_than_100": 0,
+            "test_unexpected_shortage": 0
+          },
+          {
+            "model": "sasrec4",
+            "config": "ivfpq_m8_b8_nprobe64_rerankTrue",
+            "test_output_less_than_10": 0,
+            "test_output_less_than_100": 0,
+            "test_unexpected_shortage": 0
+          },
+          {
+            "model": "sasrec4",
+            "config": "ivfpq_m8_b8_nprobe4_rerankFalse",
+            "test_output_less_than_10": 0,
+            "test_output_less_than_100": 0,
+            "test_unexpected_shortage": 0
+          },
+          {
+            "model": "sasrec4",
+            "config": "ivfpq_m8_b8_nprobe16_rerankFalse",
+            "test_output_less_than_10": 0,
+            "test_output_less_than_100": 0,
+            "test_unexpected_shortage": 0
+          },
+          {
+            "model": "sasrec4",
+            "config": "ivfpq_m8_b8_nprobe1_rerankFalse",
+            "test_output_less_than_10": 0,
+            "test_output_less_than_100": 1774,
+            "test_unexpected_shortage": 1774
+          },
+          {
+            "model": "sasrec4",
+            "config": "flat",
+            "test_output_less_than_10": 0,
+            "test_output_less_than_100": 0,
+            "test_unexpected_shortage": 0
+          },
+          {
+            "model": "sasrec4",
+            "config": "ivfpq_m16_b8_nprobe256_rerankFalse",
+            "test_output_less_than_10": 0,
+            "test_output_less_than_100": 0,
+            "test_unexpected_shortage": 0
+          },
+          {
+            "model": "sasrec4",
+            "config": "ivfpq_m16_b8_nprobe1_rerankTrue",
+            "test_output_less_than_10": 0,
+            "test_output_less_than_100": 1774,
+            "test_unexpected_shortage": 1774
+          },
+          {
+            "model": "sasrec4",
+            "config": "ivfpq_m16_b8_nprobe128_rerankTrue",
+            "test_output_less_than_10": 0,
+            "test_output_less_than_100": 0,
+            "test_unexpected_shortage": 0
+          },
+          {
+            "model": "sasrec4",
+            "config": "ivfpq_m16_b8_nprobe4_rerankTrue",
+            "test_output_less_than_10": 0,
+            "test_output_less_than_100": 0,
+            "test_unexpected_shortage": 0
+          },
+          {
+            "model": "sasrec4",
+            "config": "ivfpq_m16_b8_nprobe256_rerankTrue",
+            "test_output_less_than_10": 0,
+            "test_output_less_than_100": 0,
+            "test_unexpected_shortage": 0
+          },
+          {
+            "model": "sasrec4",
+            "config": "ivfpq_m16_b8_nprobe64_rerankFalse",
+            "test_output_less_than_10": 0,
+            "test_output_less_than_100": 0,
+            "test_unexpected_shortage": 0
+          },
+          {
+            "model": "sasrec4",
+            "config": "ivfpq_m16_b8_nprobe128_rerankFalse",
+            "test_output_less_than_10": 0,
+            "test_output_less_than_100": 0,
+            "test_unexpected_shortage": 0
+          },
+          {
+            "model": "sasrec4",
+            "config": "ivfpq_m16_b8_nprobe16_rerankTrue",
+            "test_output_less_than_10": 0,
+            "test_output_less_than_100": 0,
+            "test_unexpected_shortage": 0
+          },
+          {
+            "model": "sasrec4",
+            "config": "ivfpq_m16_b8_nprobe64_rerankTrue",
+            "test_output_less_than_10": 0,
+            "test_output_less_than_100": 0,
+            "test_unexpected_shortage": 0
+          },
+          {
+            "model": "sasrec4",
+            "config": "ivfpq_m16_b8_nprobe4_rerankFalse",
+            "test_output_less_than_10": 0,
+            "test_output_less_than_100": 0,
+            "test_unexpected_shortage": 0
+          },
+          {
+            "model": "sasrec4",
+            "config": "ivfpq_m16_b8_nprobe16_rerankFalse",
+            "test_output_less_than_10": 0,
+            "test_output_less_than_100": 0,
+            "test_unexpected_shortage": 0
+          },
+          {
+            "model": "sasrec4",
+            "config": "ivfpq_m16_b8_nprobe1_rerankFalse",
+            "test_output_less_than_10": 0,
+            "test_output_less_than_100": 1774,
+            "test_unexpected_shortage": 1774
+          }
+        ]
+      },
+      "selected": [
+        {
+          "target_validation_filtered_ann_recall_at_10": 0.9,
+          "model": "sasrec4",
+          "config": "hnsw_m32_efSearch32",
+          "family": "hnsw",
+          "label": "HNSW M=32",
+          "selected_on_validation": true,
+          "m": 32,
+          "bits": null,
+          "nprobe": null,
+          "efSearch": 32,
+          "rerank": false,
+          "index_MiB": 40.827531814575195,
+          "total_storage_MiB": 40.827531814575195,
+          "train_seconds": 5.636014975607395e-06,
+          "add_seconds": 3.249430324009154,
+          "build_seconds": 3.2494359600241296,
+          "speedup_vs_flat": 6.743929524756459,
+          "same_fetch_batch_le32_qps": 4846.149063371461,
+          "actual_batch_size_mean": 1.6,
+          "actual_batch_size_max": 7,
+          "test_n_queries": 5000,
+          "test_n_timed_queries": 100,
+          "test_ann_recall_at_10": 0.94824,
+          "test_ann_recall_at_100": 0.818168,
+          "test_filtered_ann_recall_at_10": 0.9290200000000001,
+          "test_filtered_ann_recall_at_100": 0.758236,
+          "test_ndcg_at_10": 0.10099823219960204,
+          "test_relevance_recall_at_10": 0.1882,
+          "test_relevance_recall_at_100": 0.5374,
+          "test_judged_queries": 5000,
+          "test_returned_count_mean": 99.9996,
+          "test_latency_mean_ms": 0.25314080666666666,
+          "test_latency_p50_ms": 0.2205515,
+          "test_latency_p95_ms": 0.4532578500000001,
+          "validation_filtered_ann_recall_at_10": 0.9298000000000001,
+          "validation_latency_mean_ms": 0.2502509766666666,
+          "test_output_less_than_10": 0,
+          "test_output_less_than_100": 1,
+          "test_unexpected_shortage": 1,
+          "test_ndcg_at_10_delta_vs_flat": 0.0005506215649971891,
+          "test_relevance_recall_at_10_delta_vs_flat": 0.0007999999999999952,
+          "test_relevance_recall_at_100_delta_vs_flat": -0.03620000000000001,
+          "ndcg10_delta": 0.0005506215649971805,
+          "ndcg10_ci95_low": -0.0006435706575683338,
+          "ndcg10_ci95_high": 0.001711081187254261,
+          "ndcg10_n_queries": 5000,
+          "relevance_recall10_delta": 0.0008,
+          "relevance_recall10_ci95_low": -0.0018,
+          "relevance_recall10_ci95_high": 0.0036,
+          "relevance_recall10_n_queries": 5000,
+          "relevance_recall100_delta": -0.0362,
+          "relevance_recall100_ci95_low": -0.046,
+          "relevance_recall100_ci95_high": -0.027,
+          "relevance_recall100_n_queries": 5000
+        },
+        {
+          "target_validation_filtered_ann_recall_at_10": 0.95,
+          "model": "sasrec4",
+          "config": "hnsw_m16_efSearch64",
+          "family": "hnsw",
+          "label": "HNSW M=16",
+          "selected_on_validation": true,
+          "m": 16,
+          "bits": null,
+          "nprobe": null,
+          "efSearch": 64,
+          "rerank": false,
+          "index_MiB": 34.17038917541504,
+          "total_storage_MiB": 34.17038917541504,
+          "train_seconds": 3.908004146069288e-06,
+          "add_seconds": 2.5979201790178195,
+          "build_seconds": 2.5979240870219655,
+          "speedup_vs_flat": 5.7988749065232,
+          "same_fetch_batch_le32_qps": 4282.913138690343,
+          "actual_batch_size_mean": 1.6,
+          "actual_batch_size_max": 7,
+          "test_n_queries": 5000,
+          "test_n_timed_queries": 100,
+          "test_ann_recall_at_10": 0.97078,
+          "test_ann_recall_at_100": 0.915314,
+          "test_filtered_ann_recall_at_10": 0.9597600000000001,
+          "test_filtered_ann_recall_at_100": 0.8768279999999998,
+          "test_ndcg_at_10": 0.10035793702553723,
+          "test_relevance_recall_at_10": 0.1866,
+          "test_relevance_recall_at_100": 0.5602,
+          "test_judged_queries": 5000,
+          "test_returned_count_mean": 100.0,
+          "test_latency_mean_ms": 0.29439568666666666,
+          "test_latency_p50_ms": 0.25436800000000004,
+          "test_latency_p95_ms": 0.53265965,
+          "validation_filtered_ann_recall_at_10": 0.9635,
+          "validation_latency_mean_ms": 0.28720264000000006,
+          "test_output_less_than_10": 0,
+          "test_output_less_than_100": 0,
+          "test_unexpected_shortage": 0,
+          "test_ndcg_at_10_delta_vs_flat": -8.967360906761424e-05,
+          "test_relevance_recall_at_10_delta_vs_flat": -0.0008000000000000229,
+          "test_relevance_recall_at_100_delta_vs_flat": -0.013399999999999967,
+          "ndcg10_delta": -8.967360906760442e-05,
+          "ndcg10_ci95_low": -0.0011298140563599278,
+          "ndcg10_ci95_high": 0.0008448320607501584,
+          "ndcg10_n_queries": 5000,
+          "relevance_recall10_delta": -0.0008,
+          "relevance_recall10_ci95_low": -0.0028,
+          "relevance_recall10_ci95_high": 0.0012,
+          "relevance_recall10_n_queries": 5000,
+          "relevance_recall100_delta": -0.0134,
+          "relevance_recall100_ci95_low": -0.0202,
+          "relevance_recall100_ci95_high": -0.0066,
+          "relevance_recall100_n_queries": 5000
+        },
+        {
+          "target_validation_filtered_ann_recall_at_10": 0.99,
+          "model": "sasrec4",
+          "config": "ivfflat_nprobe64",
+          "family": "ivfflat",
+          "label": "IVF-Flat",
+          "selected_on_validation": true,
+          "m": null,
+          "bits": null,
+          "nprobe": 64,
+          "efSearch": null,
+          "rerank": false,
+          "index_MiB": 27.201823234558105,
+          "total_storage_MiB": 27.201823234558105,
+          "train_seconds": 1.5473368859966286,
+          "add_seconds": 0.08178832399426028,
+          "build_seconds": 1.6291252099908888,
+          "speedup_vs_flat": 2.7888890037276477,
+          "same_fetch_batch_le32_qps": 2204.6888699484966,
+          "actual_batch_size_mean": 1.6,
+          "actual_batch_size_max": 7,
+          "test_n_queries": 5000,
+          "test_n_timed_queries": 100,
+          "test_ann_recall_at_10": 0.9992200000000001,
+          "test_ann_recall_at_100": 0.9986619999999999,
+          "test_filtered_ann_recall_at_10": 0.9990600000000001,
+          "test_filtered_ann_recall_at_100": 0.9981800000000001,
+          "test_ndcg_at_10": 0.10050542359986844,
+          "test_relevance_recall_at_10": 0.1876,
+          "test_relevance_recall_at_100": 0.5736,
+          "test_judged_queries": 5000,
+          "test_returned_count_mean": 100.0,
+          "test_latency_mean_ms": 0.6121304066666667,
+          "test_latency_p50_ms": 0.5739155,
+          "test_latency_p95_ms": 0.8556852000000001,
+          "validation_filtered_ann_recall_at_10": 0.9994,
+          "validation_latency_mean_ms": 0.6077730133333333,
+          "test_output_less_than_10": 0,
+          "test_output_less_than_100": 0,
+          "test_unexpected_shortage": 0,
+          "test_ndcg_at_10_delta_vs_flat": 5.7812965263595584e-05,
+          "test_relevance_recall_at_10_delta_vs_flat": 0.00019999999999997797,
+          "test_relevance_recall_at_100_delta_vs_flat": 0.0,
+          "ndcg10_delta": 5.781296526357758e-05,
+          "ndcg10_ci95_low": 0.0,
+          "ndcg10_ci95_high": 0.00017343889579073273,
+          "ndcg10_n_queries": 5000,
+          "relevance_recall10_delta": 0.0002,
+          "relevance_recall10_ci95_low": 0.0,
+          "relevance_recall10_ci95_high": 0.0006,
+          "relevance_recall10_n_queries": 5000,
+          "relevance_recall100_delta": 0.0,
+          "relevance_recall100_ci95_low": 0.0,
+          "relevance_recall100_ci95_high": 0.0,
+          "relevance_recall100_n_queries": 5000
+        }
+      ],
+      "vector_norms": [
+        {
+          "model": "sasrec4",
+          "vectors": "embeddings",
+          "dtype": "float32",
+          "norm_min": 0.9871386289596558,
+          "norm_max": 2.4234659671783447,
+          "norm_mean": 1.9249194860458374,
+          "norm_std": 0.32636338472366333,
+          "norm_p05": 1.2413922548294067,
+          "norm_p50": 1.964391827583313,
+          "norm_p95": 2.3541982173919678,
+          "zero_vectors": 0,
+          "normalization_applied": false
+        },
+        {
+          "model": "sasrec4",
+          "vectors": "queries",
+          "dtype": "float32",
+          "norm_min": 9.822490692138672,
+          "norm_max": 21.344392776489258,
+          "norm_mean": 15.5062894821167,
+          "norm_std": 2.4016387462615967,
+          "norm_p05": 12.24207878112793,
+          "norm_p50": 15.043115615844727,
+          "norm_p95": 20.029346466064453,
+          "zero_vectors": 0,
+          "normalization_applied": false
+        }
+      ],
+      "source_manifests": {
+        "manifest.json": {
+          "created_utc": "2026-12-08T17:15:07.420318+00:00",
+          "model": "sasrec_sampled_softmax_ml32m",
+          "training_performed": true,
+          "pretrained_model_used": false,
+          "dataset": "MovieLens32M",
+          "source_commit": "7e350285fb4721377c96e20ace7c74bf19bea57b",
+          "export_query_records_sha256": "50d42ccc24d4291b96d71d68c4a3dba5ba047822f9e72b7f3c267caf66904fd1",
+          "frozen_training_directory": "data/recsys_ml32m/sasrec4",
+          "metric": "inner_product",
+          "normalization": "NONE: raw sequential hidden/output embedding inner product",
+          "embedding_dim": 128,
+          "counts": {
+            "items": 54596,
+            "queries": 6000,
+            "validation": 1000,
+            "test": 5000
+          },
+          "item_norms": {
+            "min": 0.9871386289596558,
+            "max": 2.4234659671783447,
+            "mean": 1.9249194860458374,
+            "std": 0.32636338472366333,
+            "p05": 1.2413922548294067,
+            "p95": 2.3541982173919678
+          },
+          "query_norms": {
+            "min": 9.822490692138672,
+            "max": 21.344392776489258,
+            "mean": 15.5062894821167,
+            "std": 2.4016387462615967,
+            "p05": 12.24207878112793,
+            "p95": 20.029346466064453
+          },
+          "training_config": {
+            "source_data": "data/recsys_ml32m/twotower",
+            "query_records": "data/recsys_ml32m/evaluation_v3/query_records.json",
+            "ratings": null,
+            "source": "external/gsasrec",
+            "out": "data/recsys_ml32m/sasrec4",
+            "export_dir": null,
+            "device": "cuda",
+            "epochs": 30,
+            "batch_size": 128,
+            "negatives": 64,
+            "dimension": 128,
+            "length": 100,
+            "heads": 2,
+            "blocks": 4,
+            "dropout": 0.2,
+            "learning_rate": 0.001,
+            "max_training_seconds": 1200.0,
+            "patience": 4,
+            "seed": 42,
+            "export_only": false,
+            "defer_export": true,
+            "model": "sasrec_sampled_softmax_from_scratch",
+            "n_items": 54596,
+            "source_commit": "7e350285fb4721377c96e20ace7c74bf19bea57b",
+            "pretrained_weights_used": false,
+            "source_url": "https://github.com/asash/gSASRec-pytorch",
+            "training_split_sha256": "75835aa38965bfc8cd13088913ca9ce66f97a934fe1debf7d9b3c326f72bcbae",
+            "query_records_sha256": "50d42ccc24d4291b96d71d68c4a3dba5ba047822f9e72b7f3c267caf66904fd1",
+            "model_validation_initial": {
+              "n_queries": 500,
+              "recall_at_1": 0.0,
+              "recall_at_10": 0.0,
+              "recall_at_100": 0.0,
+              "ndcg_at_10": 0.0
+            },
+            "training_users": 198361,
+            "training_positive_interactions_source": 15422519,
+            "training_position_targets_per_epoch": 9830414,
+            "loss": "sampled-softmax cross-entropy, positive+64(default) uniform negatives per valid position; collisions with that target masked",
+            "negative_limitation": "Other known user positives may be sampled as negatives; no future targets are consulted.",
+            "sequence_policy": "Last length+1 train-positive items per user; shift by1; padding N+1, valid items1..N; same-time training ties follow raw item order.",
+            "attention_safety_patch": "Fully-masked padding rows receive zero logits before softmax, then zero attention, preventing NaN backward; valid-row architecture unchanged.",
+            "checkpoint_selection": "Highest model-validation filtered full-catalog nDCG10 only. Test evaluation deferred by default."
+          },
+          "model_selection": {
+            "best_epoch": 10,
+            "selection_metric": "model_validation_ndcg_at_10",
+            "best_metric": 0.11383651818797746,
+            "initial_metrics": {
+              "n_queries": 500,
+              "recall_at_1": 0.0,
+              "recall_at_10": 0.0,
+              "recall_at_100": 0.0,
+              "ndcg_at_10": 0.0
+            },
+            "stop_reason": "early_stopping",
+            "training_seconds": 460.94132760301,
+            "model_validation_users": 500,
+            "test_used_for_selection": false
+          },
+          "checkpoint_sha256": "b40529218cddccd76cda0104c67848c9accd1d763b692176b51cc2e6b518c293",
+          "limitations": [
+            "Latest100 train-positive transitions per user; no long-range history beyond100 inputs.",
+            "Sampled-softmax negatives exclude the target only; other known positives can be false negatives.",
+            "Per-user chronological warm-target benchmark, not a global chronological deployment simulation."
+          ]
+        },
+        "model_reference.json": {
+          "model": "sasrec_sampled_softmax_ml32m",
+          "exact": {
+            "validation": {
+              "n_queries": 1000,
+              "recall_at_1": 0.036,
+              "recall_at_10": 0.198,
+              "recall_at_100": 0.591,
+              "ndcg_at_10": 0.10355155743136715
+            },
+            "test": {
+              "n_queries": 5000,
+              "recall_at_1": 0.0382,
+              "recall_at_10": 0.1874,
+              "recall_at_100": 0.5736,
+              "ndcg_at_10": 0.10044761063460485
+            }
+          },
+          "popularity": {
+            "validation": {
+              "n_queries": 1000,
+              "recall_at_1": 0.01,
+              "recall_at_10": 0.062,
+              "recall_at_100": 0.243,
+              "ndcg_at_10": 0.030769020959997853
+            },
+            "test": {
+              "n_queries": 5000,
+              "recall_at_1": 0.0108,
+              "recall_at_10": 0.0528,
+              "recall_at_100": 0.2308,
+              "ndcg_at_10": 0.02851787768076864
+            }
+          },
+          "model_selection": {
+            "best_epoch": 10,
+            "selection_metric": "model_validation_ndcg_at_10",
+            "best_metric": 0.11383651818797746,
+            "initial_metrics": {
+              "n_queries": 500,
+              "recall_at_1": 0.0,
+              "recall_at_10": 0.0,
+              "recall_at_100": 0.0,
+              "ndcg_at_10": 0.0
+            },
+            "stop_reason": "early_stopping",
+            "training_seconds": 460.94132760301,
+            "model_validation_users": 500,
+            "test_used_for_selection": false
+          },
+          "export_query_records_sha256": "50d42ccc24d4291b96d71d68c4a3dba5ba047822f9e72b7f3c267caf66904fd1",
+          "frozen_training_directory": "data/recsys_ml32m/sasrec4",
+          "notes": [
+            "Trained from scratch; SASRec-style architecture with sampled-softmax, not gSASRec loss reproduction.",
+            "Positive histories strictly precede query time; test histories may legally include earlier validation-time positives."
+          ],
+          "all_queries": 6000
+        }
+      }
+    },
+    "twotower_large": {
+      "complete": true,
+      "configurations": 43,
+      "invariants": {
+        "flat_matches_cpu_filtered_reference": true,
+        "identical_ivf_coarse_centroids": true,
+        "coarse_centroids_sha256": {
+          "ivfflat": "81d4aaf6982c4354bc83799da33fee3b752d9bae90893d874aaabef0a36c2264",
+          "ivfpq_m16_b8": "81d4aaf6982c4354bc83799da33fee3b752d9bae90893d874aaabef0a36c2264",
+          "ivfpq_m32_b8": "81d4aaf6982c4354bc83799da33fee3b752d9bae90893d874aaabef0a36c2264"
+        },
+        "test_query_count": 5000,
+        "flat_test": {
+          "n_queries": 5000,
+          "n_timed_queries": 100,
+          "ann_recall_at_10": 1.0,
+          "ann_recall_at_100": 1.0,
+          "filtered_ann_recall_at_10": 1.0,
+          "filtered_ann_recall_at_100": 1.0,
+          "ndcg_at_10": 0.05651578626922682,
+          "relevance_recall_at_10": 0.1132,
+          "relevance_recall_at_100": 0.4562,
+          "judged_queries": 5000,
+          "returned_count_mean": 100.0,
+          "latency_mean_ms": 3.1127312533333336,
+          "latency_p50_ms": 3.0624835,
+          "latency_p95_ms": 3.5593269,
+          "latency_mean_ms_repeats": [
+            3.18733044,
+            3.1870228700000003,
+            2.963840450000002
+          ]
+        },
+        "independent_model_reference": {
+          "available": true,
+          "top100_exact_rank_agreement": 0.999912,
+          "top100_set_recall": 1.0,
+          "queries_with_any_rank_difference": 22,
+          "note": "GPU/PyTorch and Faiss CPU may reorder float32 near-ties; quality tolerance is absolute1e-5.",
+          "test_metric_delta_cpu_minus_model": {
+            "ndcg_at_10": 0.0,
+            "relevance_recall_at_10": 0.0,
+            "relevance_recall_at_100": 0.0
+          },
+          "test_metrics_match_at_1e_5": true,
+          "reference_test": {
+            "n_queries": 5000,
+            "ndcg_at_10": 0.05651578626922682,
+            "relevance_recall_at_10": 0.1132,
+            "relevance_recall_at_100": 0.4562
+          }
+        },
+        "output_shortages": [
+          {
+            "model": "twotower_large",
+            "config": "ivfflat_nprobe256",
+            "test_output_less_than_10": 0,
+            "test_output_less_than_100": 0,
+            "test_unexpected_shortage": 0
+          },
+          {
+            "model": "twotower_large",
+            "config": "ivfflat_nprobe128",
+            "test_output_less_than_10": 0,
+            "test_output_less_than_100": 0,
+            "test_unexpected_shortage": 0
+          },
+          {
+            "model": "twotower_large",
+            "config": "ivfflat_nprobe64",
+            "test_output_less_than_10": 0,
+            "test_output_less_than_100": 0,
+            "test_unexpected_shortage": 0
+          },
+          {
+            "model": "twotower_large",
+            "config": "ivfflat_nprobe4",
+            "test_output_less_than_10": 0,
+            "test_output_less_than_100": 6,
+            "test_unexpected_shortage": 6
+          },
+          {
+            "model": "twotower_large",
+            "config": "ivfflat_nprobe16",
+            "test_output_less_than_10": 0,
+            "test_output_less_than_100": 0,
+            "test_unexpected_shortage": 0
+          },
+          {
+            "model": "twotower_large",
+            "config": "ivfflat_nprobe1",
+            "test_output_less_than_10": 5,
+            "test_output_less_than_100": 1075,
+            "test_unexpected_shortage": 1075
+          },
+          {
+            "model": "twotower_large",
+            "config": "hnsw_m16_efSearch512",
+            "test_output_less_than_10": 0,
+            "test_output_less_than_100": 0,
+            "test_unexpected_shortage": 0
+          },
+          {
+            "model": "twotower_large",
+            "config": "hnsw_m16_efSearch256",
+            "test_output_less_than_10": 0,
+            "test_output_less_than_100": 0,
+            "test_unexpected_shortage": 0
+          },
+          {
+            "model": "twotower_large",
+            "config": "hnsw_m16_efSearch128",
+            "test_output_less_than_10": 0,
+            "test_output_less_than_100": 0,
+            "test_unexpected_shortage": 0
+          },
+          {
+            "model": "twotower_large",
+            "config": "hnsw_m16_efSearch32",
+            "test_output_less_than_10": 0,
+            "test_output_less_than_100": 37,
+            "test_unexpected_shortage": 37
+          },
+          {
+            "model": "twotower_large",
+            "config": "hnsw_m16_efSearch64",
+            "test_output_less_than_10": 0,
+            "test_output_less_than_100": 1,
+            "test_unexpected_shortage": 1
+          },
+          {
+            "model": "twotower_large",
+            "config": "hnsw_m16_efSearch16",
+            "test_output_less_than_10": 1,
+            "test_output_less_than_100": 397,
+            "test_unexpected_shortage": 397
+          },
+          {
+            "model": "twotower_large",
+            "config": "hnsw_m32_efSearch512",
+            "test_output_less_than_10": 0,
+            "test_output_less_than_100": 0,
+            "test_unexpected_shortage": 0
+          },
+          {
+            "model": "twotower_large",
+            "config": "hnsw_m32_efSearch256",
+            "test_output_less_than_10": 0,
+            "test_output_less_than_100": 0,
+            "test_unexpected_shortage": 0
+          },
+          {
+            "model": "twotower_large",
+            "config": "hnsw_m32_efSearch128",
+            "test_output_less_than_10": 0,
+            "test_output_less_than_100": 0,
+            "test_unexpected_shortage": 0
+          },
+          {
+            "model": "twotower_large",
+            "config": "hnsw_m32_efSearch32",
+            "test_output_less_than_10": 0,
+            "test_output_less_than_100": 18,
+            "test_unexpected_shortage": 18
+          },
+          {
+            "model": "twotower_large",
+            "config": "hnsw_m32_efSearch64",
+            "test_output_less_than_10": 0,
+            "test_output_less_than_100": 0,
+            "test_unexpected_shortage": 0
+          },
+          {
+            "model": "twotower_large",
+            "config": "hnsw_m32_efSearch16",
+            "test_output_less_than_10": 0,
+            "test_output_less_than_100": 156,
+            "test_unexpected_shortage": 156
+          },
+          {
+            "model": "twotower_large",
+            "config": "ivfpq_m16_b8_nprobe256_rerankFalse",
+            "test_output_less_than_10": 0,
+            "test_output_less_than_100": 0,
+            "test_unexpected_shortage": 0
+          },
+          {
+            "model": "twotower_large",
+            "config": "ivfpq_m16_b8_nprobe1_rerankTrue",
+            "test_output_less_than_10": 5,
+            "test_output_less_than_100": 1075,
+            "test_unexpected_shortage": 1075
+          },
+          {
+            "model": "twotower_large",
+            "config": "ivfpq_m16_b8_nprobe128_rerankTrue",
+            "test_output_less_than_10": 0,
+            "test_output_less_than_100": 0,
+            "test_unexpected_shortage": 0
+          },
+          {
+            "model": "twotower_large",
+            "config": "ivfpq_m16_b8_nprobe4_rerankTrue",
+            "test_output_less_than_10": 0,
+            "test_output_less_than_100": 6,
+            "test_unexpected_shortage": 6
+          },
+          {
+            "model": "twotower_large",
+            "config": "ivfpq_m16_b8_nprobe256_rerankTrue",
+            "test_output_less_than_10": 0,
+            "test_output_less_than_100": 0,
+            "test_unexpected_shortage": 0
+          },
+          {
+            "model": "twotower_large",
+            "config": "ivfpq_m16_b8_nprobe64_rerankFalse",
+            "test_output_less_than_10": 0,
+            "test_output_less_than_100": 0,
+            "test_unexpected_shortage": 0
+          },
+          {
+            "model": "twotower_large",
+            "config": "ivfpq_m16_b8_nprobe128_rerankFalse",
+            "test_output_less_than_10": 0,
+            "test_output_less_than_100": 0,
+            "test_unexpected_shortage": 0
+          },
+          {
+            "model": "twotower_large",
+            "config": "ivfpq_m16_b8_nprobe16_rerankTrue",
+            "test_output_less_than_10": 0,
+            "test_output_less_than_100": 0,
+            "test_unexpected_shortage": 0
+          },
+          {
+            "model": "twotower_large",
+            "config": "ivfpq_m16_b8_nprobe64_rerankTrue",
+            "test_output_less_than_10": 0,
+            "test_output_less_than_100": 0,
+            "test_unexpected_shortage": 0
+          },
+          {
+            "model": "twotower_large",
+            "config": "ivfpq_m16_b8_nprobe4_rerankFalse",
+            "test_output_less_than_10": 0,
+            "test_output_less_than_100": 6,
+            "test_unexpected_shortage": 6
+          },
+          {
+            "model": "twotower_large",
+            "config": "ivfpq_m16_b8_nprobe16_rerankFalse",
+            "test_output_less_than_10": 0,
+            "test_output_less_than_100": 0,
+            "test_unexpected_shortage": 0
+          },
+          {
+            "model": "twotower_large",
+            "config": "ivfpq_m16_b8_nprobe1_rerankFalse",
+            "test_output_less_than_10": 5,
+            "test_output_less_than_100": 1075,
+            "test_unexpected_shortage": 1075
+          },
+          {
+            "model": "twotower_large",
+            "config": "flat",
+            "test_output_less_than_10": 0,
+            "test_output_less_than_100": 0,
+            "test_unexpected_shortage": 0
+          },
+          {
+            "model": "twotower_large",
+            "config": "ivfpq_m32_b8_nprobe256_rerankFalse",
+            "test_output_less_than_10": 0,
+            "test_output_less_than_100": 0,
+            "test_unexpected_shortage": 0
+          },
+          {
+            "model": "twotower_large",
+            "config": "ivfpq_m32_b8_nprobe1_rerankTrue",
+            "test_output_less_than_10": 5,
+            "test_output_less_than_100": 1075,
+            "test_unexpected_shortage": 1075
+          },
+          {
+            "model": "twotower_large",
+            "config": "ivfpq_m32_b8_nprobe128_rerankTrue",
+            "test_output_less_than_10": 0,
+            "test_output_less_than_100": 0,
+            "test_unexpected_shortage": 0
+          },
+          {
+            "model": "twotower_large",
+            "config": "ivfpq_m32_b8_nprobe4_rerankTrue",
+            "test_output_less_than_10": 0,
+            "test_output_less_than_100": 6,
+            "test_unexpected_shortage": 6
+          },
+          {
+            "model": "twotower_large",
+            "config": "ivfpq_m32_b8_nprobe256_rerankTrue",
+            "test_output_less_than_10": 0,
+            "test_output_less_than_100": 0,
+            "test_unexpected_shortage": 0
+          },
+          {
+            "model": "twotower_large",
+            "config": "ivfpq_m32_b8_nprobe64_rerankFalse",
+            "test_output_less_than_10": 0,
+            "test_output_less_than_100": 0,
+            "test_unexpected_shortage": 0
+          },
+          {
+            "model": "twotower_large",
+            "config": "ivfpq_m32_b8_nprobe128_rerankFalse",
+            "test_output_less_than_10": 0,
+            "test_output_less_than_100": 0,
+            "test_unexpected_shortage": 0
+          },
+          {
+            "model": "twotower_large",
+            "config": "ivfpq_m32_b8_nprobe16_rerankTrue",
+            "test_output_less_than_10": 0,
+            "test_output_less_than_100": 0,
+            "test_unexpected_shortage": 0
+          },
+          {
+            "model": "twotower_large",
+            "config": "ivfpq_m32_b8_nprobe64_rerankTrue",
+            "test_output_less_than_10": 0,
+            "test_output_less_than_100": 0,
+            "test_unexpected_shortage": 0
+          },
+          {
+            "model": "twotower_large",
+            "config": "ivfpq_m32_b8_nprobe4_rerankFalse",
+            "test_output_less_than_10": 0,
+            "test_output_less_than_100": 6,
+            "test_unexpected_shortage": 6
+          },
+          {
+            "model": "twotower_large",
+            "config": "ivfpq_m32_b8_nprobe16_rerankFalse",
+            "test_output_less_than_10": 0,
+            "test_output_less_than_100": 0,
+            "test_unexpected_shortage": 0
+          },
+          {
+            "model": "twotower_large",
+            "config": "ivfpq_m32_b8_nprobe1_rerankFalse",
+            "test_output_less_than_10": 5,
+            "test_output_less_than_100": 1075,
+            "test_unexpected_shortage": 1075
+          }
+        ]
+      },
+      "selected": [
+        {
+          "target_validation_filtered_ann_recall_at_10": 0.9,
+          "model": "twotower_large",
+          "config": "hnsw_m16_efSearch32",
+          "family": "hnsw",
+          "label": "HNSW M=16",
+          "selected_on_validation": true,
+          "m": 16,
+          "bits": null,
+          "nprobe": null,
+          "efSearch": 32,
+          "rerank": false,
+          "index_MiB": 60.82859230041504,
+          "total_storage_MiB": 60.82859230041504,
+          "train_seconds": 3.775989171117544e-06,
+          "add_seconds": 6.8259534779936075,
+          "build_seconds": 6.825957253982779,
+          "speedup_vs_flat": 11.974103441899876,
+          "same_fetch_batch_le32_qps": 4823.877923791906,
+          "actual_batch_size_mean": 1.6,
+          "actual_batch_size_max": 7,
+          "test_n_queries": 5000,
+          "test_n_timed_queries": 100,
+          "test_ann_recall_at_10": 0.98208,
+          "test_ann_recall_at_100": 0.8789100000000001,
+          "test_filtered_ann_recall_at_10": 0.9453,
+          "test_filtered_ann_recall_at_100": 0.7540520000000001,
+          "test_ndcg_at_10": 0.05702325388198305,
+          "test_relevance_recall_at_10": 0.113,
+          "test_relevance_recall_at_100": 0.42,
+          "test_judged_queries": 5000,
+          "test_returned_count_mean": 99.7882,
+          "test_latency_mean_ms": 0.2599552666666667,
+          "test_latency_p50_ms": 0.226579,
+          "test_latency_p95_ms": 0.4280421,
+          "validation_filtered_ann_recall_at_10": 0.9415,
+          "validation_latency_mean_ms": 0.25399152666666663,
+          "test_output_less_than_10": 0,
+          "test_output_less_than_100": 37,
+          "test_unexpected_shortage": 37,
+          "test_ndcg_at_10_delta_vs_flat": 0.0005074676127562322,
+          "test_relevance_recall_at_10_delta_vs_flat": -0.00019999999999999185,
+          "test_relevance_recall_at_100_delta_vs_flat": -0.03620000000000001,
+          "ndcg10_delta": 0.000507467612756231,
+          "ndcg10_ci95_low": -0.0002310949525631609,
+          "ndcg10_ci95_high": 0.0012756434020844108,
+          "ndcg10_n_queries": 5000,
+          "relevance_recall10_delta": -0.0002,
+          "relevance_recall10_ci95_low": -0.0022,
+          "relevance_recall10_ci95_high": 0.0018,
+          "relevance_recall10_n_queries": 5000,
+          "relevance_recall100_delta": -0.0362,
+          "relevance_recall100_ci95_low": -0.045,
+          "relevance_recall100_ci95_high": -0.0278,
+          "relevance_recall100_n_queries": 5000
+        },
+        {
+          "target_validation_filtered_ann_recall_at_10": 0.95,
+          "model": "twotower_large",
+          "config": "hnsw_m32_efSearch32",
+          "family": "hnsw",
+          "label": "HNSW M=32",
+          "selected_on_validation": true,
+          "m": 32,
+          "bits": null,
+          "nprobe": null,
+          "efSearch": 32,
+          "rerank": false,
+          "index_MiB": 67.4857349395752,
+          "total_storage_MiB": 67.4857349395752,
+          "train_seconds": 4.593981429934502e-06,
+          "add_seconds": 7.947800419002306,
+          "build_seconds": 7.947805012983736,
+          "speedup_vs_flat": 11.227739988443533,
+          "same_fetch_batch_le32_qps": 3398.8603012335484,
+          "actual_batch_size_mean": 1.6,
+          "actual_batch_size_max": 7,
+          "test_n_queries": 5000,
+          "test_n_timed_queries": 100,
+          "test_ann_recall_at_10": 0.9864200000000001,
+          "test_ann_recall_at_100": 0.896982,
+          "test_filtered_ann_recall_at_10": 0.95396,
+          "test_filtered_ann_recall_at_100": 0.776934,
+          "test_ndcg_at_10": 0.05670722210911208,
+          "test_relevance_recall_at_10": 0.1128,
+          "test_relevance_recall_at_100": 0.4198,
+          "test_judged_queries": 5000,
+          "test_returned_count_mean": 99.9274,
+          "test_latency_mean_ms": 0.27723578,
+          "test_latency_p50_ms": 0.2386725,
+          "test_latency_p95_ms": 0.46350245000000007,
+          "validation_filtered_ann_recall_at_10": 0.9546000000000001,
+          "validation_latency_mean_ms": 0.26638351,
+          "test_output_less_than_10": 0,
+          "test_output_less_than_100": 18,
+          "test_unexpected_shortage": 18,
+          "test_ndcg_at_10_delta_vs_flat": 0.00019143583988526225,
+          "test_relevance_recall_at_10_delta_vs_flat": -0.0003999999999999976,
+          "test_relevance_recall_at_100_delta_vs_flat": -0.03639999999999999,
+          "ndcg10_delta": 0.00019143583988525767,
+          "ndcg10_ci95_low": -0.0005146492604696676,
+          "ndcg10_ci95_high": 0.0008619677698956745,
+          "ndcg10_n_queries": 5000,
+          "relevance_recall10_delta": -0.0004,
+          "relevance_recall10_ci95_low": -0.0018,
+          "relevance_recall10_ci95_high": 0.001,
+          "relevance_recall10_n_queries": 5000,
+          "relevance_recall100_delta": -0.0364,
+          "relevance_recall100_ci95_low": -0.0454,
+          "relevance_recall100_ci95_high": -0.0276,
+          "relevance_recall100_n_queries": 5000
+        },
+        {
+          "target_validation_filtered_ann_recall_at_10": 0.99,
+          "model": "twotower_large",
+          "config": "ivfflat_nprobe16",
+          "family": "ivfflat",
+          "label": "IVF-Flat",
+          "selected_on_validation": true,
+          "m": null,
+          "bits": null,
+          "nprobe": 16,
+          "efSearch": null,
+          "rerank": false,
+          "index_MiB": 53.985026359558105,
+          "total_storage_MiB": 53.985026359558105,
+          "train_seconds": 2.756919284001924,
+          "add_seconds": 0.15127540501998737,
+          "build_seconds": 2.9081946890219115,
+          "speedup_vs_flat": 9.203429597028046,
+          "same_fetch_batch_le32_qps": 3678.6311739150688,
+          "actual_batch_size_mean": 1.6,
+          "actual_batch_size_max": 7,
+          "test_n_queries": 5000,
+          "test_n_timed_queries": 100,
+          "test_ann_recall_at_10": 0.99308,
+          "test_ann_recall_at_100": 0.9865799999999999,
+          "test_filtered_ann_recall_at_10": 0.9891399999999999,
+          "test_filtered_ann_recall_at_100": 0.9748959999999999,
+          "test_ndcg_at_10": 0.056390193402246665,
+          "test_relevance_recall_at_10": 0.1128,
+          "test_relevance_recall_at_100": 0.4538,
+          "test_judged_queries": 5000,
+          "test_returned_count_mean": 100.0,
+          "test_latency_mean_ms": 0.3382142733333333,
+          "test_latency_p50_ms": 0.3048335,
+          "test_latency_p95_ms": 0.5445467000000002,
+          "validation_filtered_ann_recall_at_10": 0.9915,
+          "validation_latency_mean_ms": 0.33911267,
+          "test_output_less_than_10": 0,
+          "test_output_less_than_100": 0,
+          "test_unexpected_shortage": 0,
+          "test_ndcg_at_10_delta_vs_flat": -0.0001255928669801551,
+          "test_relevance_recall_at_10_delta_vs_flat": -0.0003999999999999976,
+          "test_relevance_recall_at_100_delta_vs_flat": -0.0024000000000000132,
+          "ndcg10_delta": -0.00012559286698015222,
+          "ndcg10_ci95_low": -0.0005519298047741813,
+          "ndcg10_ci95_high": 0.0002253458402382471,
+          "ndcg10_n_queries": 5000,
+          "relevance_recall10_delta": -0.0004,
+          "relevance_recall10_ci95_low": -0.0012,
+          "relevance_recall10_ci95_high": 0.0004,
+          "relevance_recall10_n_queries": 5000,
+          "relevance_recall100_delta": -0.0024,
+          "relevance_recall100_ci95_low": -0.005,
+          "relevance_recall100_ci95_high": 0.0002,
+          "relevance_recall100_n_queries": 5000
+        }
+      ],
+      "vector_norms": [
+        {
+          "model": "twotower_large",
+          "vectors": "embeddings",
+          "dtype": "float32",
+          "norm_min": 1.7445547580718994,
+          "norm_max": 6.1982316970825195,
+          "norm_mean": 2.935103416442871,
+          "norm_std": 0.9788966178894043,
+          "norm_p05": 1.8693780899047852,
+          "norm_p50": 2.5654797554016113,
+          "norm_p95": 4.674246311187744,
+          "zero_vectors": 0,
+          "normalization_applied": false
+        },
+        {
+          "model": "twotower_large",
+          "vectors": "queries",
+          "dtype": "float32",
+          "norm_min": 2.741090774536133,
+          "norm_max": 8.015151977539062,
+          "norm_mean": 4.04714822769165,
+          "norm_std": 0.5874054431915283,
+          "norm_p05": 3.2143959999084473,
+          "norm_p50": 4.017427444458008,
+          "norm_p95": 5.0066423416137695,
+          "zero_vectors": 0,
+          "normalization_applied": false
+        }
+      ],
+      "source_manifests": {
+        "manifest.json": {
+          "created_utc": "2026-12-08T17:15:38.360785+00:00",
+          "model": "trained_large_two_tower_ml32m",
+          "training_performed": true,
+          "pretrained_model_used": false,
+          "dataset": "MovieLens32M",
+          "architecture": "Separate ID Embedding(256) + [Linear(256,512),ReLU,Linear(512,512),ReLU,Linear(512,256)] residual towers",
+          "parameter_count": 65808128,
+          "training_config": {
+            "source_data": "data/recsys_ml32m/twotower",
+            "query_records": "data/recsys_ml32m/evaluation_v3/query_records.json",
+            "out": "data/recsys_ml32m/twotower_large",
+            "device": "cuda:0",
+            "dimension": 256,
+            "hidden": 512,
+            "batch": 8192,
+            "epochs": 15,
+            "negatives": 16,
+            "learning_rate": 0.002,
+            "regularization": 0.0001,
+            "max_training_seconds": 900.0,
+            "patience": 4,
+            "seed": 42,
+            "defer_export": true,
+            "export_only": false,
+            "model": "large_residual_two_tower",
+            "n_users": 198361,
+            "n_items": 54596,
+            "training_positive_interactions": 15422519,
+            "parameter_count": 65808128,
+            "architecture": "Separate ID Embedding(256) + [Linear(256,512),ReLU,Linear(512,512),ReLU,Linear(512,256)] residual towers",
+            "source_hashes": {
+              "training_split.npz": {
+                "sha256": "75835aa38965bfc8cd13088913ca9ce66f97a934fe1debf7d9b3c326f72bcbae",
+                "md5": "118f76834050ddd782b5898a6427bd08",
+                "bytes": 64567184
+              },
+              "item_ids.npy": {
+                "sha256": "bf2a9a89937eee12312661dbda5d4cf038ad2ed08621220610135ed75ef83a45",
+                "md5": "a2f54c187055c44904cb41ef2afe4856",
+                "bytes": 218512
+              },
+              "raw_user_ids.npy": {
+                "sha256": "a053d8d705ac43a8f81e86d8863091612789e55c7b3c35b96fc0c6c07b73ac23",
+                "md5": "ab546f7047738c83f2c06c89e4f9940a",
+                "bytes": 793572
+              },
+              "train_item_counts.npy": {
+                "sha256": "12f1279ebdcbc2930b028e091e521ce1a81bb175f564dfed07aa956bb42f99b5",
+                "md5": "6247a155a3b792367683b389cd55a08e",
+                "bytes": 436896
+              },
+              "query_records.json": {
+                "sha256": "00a8ab371c43adcb91eaa0f80810ed0c45b8667a5e96df64789b2b897ec02d6b",
+                "md5": "ff2d40eee86de4fdca1114b1a0c501dd",
+                "bytes": 15218012
+              },
+              "manifest.json": {
+                "sha256": "703d4940649ec58fdab53d7ff7ab83e83099670b85b0fc7ce0b299924ea1161b",
+                "md5": "4dcf51d1a6ea5a59f3dbd900706ff448",
+                "bytes": 8244
+              }
+            },
+            "query_records_sha256": "50d42ccc24d4291b96d71d68c4a3dba5ba047822f9e72b7f3c267caf66904fd1",
+            "fresh_random_initialization": true,
+            "pretrained_or_source_weights_used": false,
+            "selection": "max model_validation nDCG10 only; no test evaluation during training",
+            "loss": "BPR16 uniform negatives, train-positive rejection; mean softplus(-margin) + regularization times sum of mean squared user/positive/negative output norms",
+            "tf32_allowed": false,
+            "torch": "2.9.1+cu128",
+            "host": "research-worker",
+            "gpu": "NVIDIA L40",
+            "initial_model_validation": {
+              "n_queries": 500,
+              "recall_at_1": 0.0,
+              "recall_at_10": 0.0,
+              "recall_at_100": 0.002,
+              "ndcg_at_10": 0.0
+            }
+          },
+          "source_hashes": {
+            "training_split.npz": {
+              "sha256": "75835aa38965bfc8cd13088913ca9ce66f97a934fe1debf7d9b3c326f72bcbae",
+              "md5": "118f76834050ddd782b5898a6427bd08",
+              "bytes": 64567184
+            },
+            "item_ids.npy": {
+              "sha256": "bf2a9a89937eee12312661dbda5d4cf038ad2ed08621220610135ed75ef83a45",
+              "md5": "a2f54c187055c44904cb41ef2afe4856",
+              "bytes": 218512
+            },
+            "raw_user_ids.npy": {
+              "sha256": "a053d8d705ac43a8f81e86d8863091612789e55c7b3c35b96fc0c6c07b73ac23",
+              "md5": "ab546f7047738c83f2c06c89e4f9940a",
+              "bytes": 793572
+            },
+            "train_item_counts.npy": {
+              "sha256": "12f1279ebdcbc2930b028e091e521ce1a81bb175f564dfed07aa956bb42f99b5",
+              "md5": "6247a155a3b792367683b389cd55a08e",
+              "bytes": 436896
+            },
+            "query_records.json": {
+              "sha256": "00a8ab371c43adcb91eaa0f80810ed0c45b8667a5e96df64789b2b897ec02d6b",
+              "md5": "ff2d40eee86de4fdca1114b1a0c501dd",
+              "bytes": 15218012
+            },
+            "manifest.json": {
+              "sha256": "703d4940649ec58fdab53d7ff7ab83e83099670b85b0fc7ce0b299924ea1161b",
+              "md5": "4dcf51d1a6ea5a59f3dbd900706ff448",
+              "bytes": 8244
+            }
+          },
+          "query_records_sha256": "50d42ccc24d4291b96d71d68c4a3dba5ba047822f9e72b7f3c267caf66904fd1",
+          "metric": "inner_product",
+          "normalization": "NONE: raw learned dot-product scores",
+          "dtype": "float32",
+          "embedding_dim": 256,
+          "counts": {
+            "items": 54596,
+            "training_users": 198361,
+            "queries": 6000,
+            "validation": 1000,
+            "test": 5000
+          },
+          "item_norms": {
+            "min": 1.7445547580718994,
+            "max": 6.1982316970825195,
+            "mean": 2.935103416442871,
+            "std": 0.9788966178894043,
+            "p05": 1.8693780899047852,
+            "p95": 4.674246311187744
+          },
+          "query_norms": {
+            "min": 2.741090774536133,
+            "max": 8.015151977539062,
+            "mean": 4.04714822769165,
+            "std": 0.5874054431915283,
+            "p05": 3.2143959999084473,
+            "p95": 5.0066423416137695
+          },
+          "filtering": "all ratings strictly before each query timestamp, regardless of rating value",
+          "index_ids": "zero-based catalog row, item_ids.npy maps to original movieId",
+          "qrels_format": "query row -> catalog row -> 1.0",
+          "seen_format": "query row -> sorted unique catalog rows",
+          "model_selection": {
+            "best_epoch": 13,
+            "best_model_validation_ndcg10": 0.06590060907091493,
+            "stop_reason": "training_time_budget",
+            "training_seconds": 900.0511491399957,
+            "test_used_for_selection": false,
+            "parameter_count": 65808128,
+            "checkpoint_sha256": "120faabdef7cedd0f5b15c1b303c5794b139ce5cda82a08bc2cc18c269db3d1a"
+          },
+          "checkpoint_sha256": "120faabdef7cedd0f5b15c1b303c5794b139ce5cda82a08bc2cc18c269db3d1a",
+          "notes": [
+            "Fresh random initialization; same training positives/objective/negative sampling as smaller MLP.",
+            "Larger hidden layers and item/user dimension change capacity and compute together.",
+            "Modeldev alone selects checkpoint; export/test occurs only by explicit export-only call.",
+            "MLP uses frozen user-ID factors; unlike SASRec it does not encode newer query-time positive history."
+          ],
+          "torch": "2.9.1+cu128",
+          "host": "research-worker",
+          "artifacts": {
+            "best_state.pt": {
+              "sha256": "120faabdef7cedd0f5b15c1b303c5794b139ce5cda82a08bc2cc18c269db3d1a",
+              "md5": "b5781b42d23fafaae3c58911e2842b45",
+              "bytes": 263237685
+            },
+            "embeddings.npy": {
+              "sha256": "3e671db1fab482bcd0cca2aaf469714e01eb383e8a5f2c385d97da6f93b1aa9a",
+              "md5": "46e245c19ab2ec6034be0f82048d4313",
+              "bytes": 55906432
+            },
+            "exact_filtered_top100.npy": {
+              "sha256": "82739f42083e4acc49856dcf2d614d89ea83a45556ef94e02c2d687c8ebf5292",
+              "md5": "67727a144201469db7e0d5485bda3467",
+              "bytes": 4800128
+            },
+            "item_ids.npy": {
+              "sha256": "bf2a9a89937eee12312661dbda5d4cf038ad2ed08621220610135ed75ef83a45",
+              "md5": "a2f54c187055c44904cb41ef2afe4856",
+              "bytes": 218512
+            },
+            "model_reference.json": {
+              "sha256": "50e17d2bc43bae656a08f66c2a157c2812ad944b6f0728b32cc800795a0495cd",
+              "md5": "3e5f4196d3779c2915c61b9ba69faffa",
+              "bytes": 1621
+            },
+            "model_selection.json": {
+              "sha256": "0f025e794556ef18608feb8fc259dca1b94849aae42672abd3720a108ad53cc3",
+              "md5": "2a68b363615975b59cda421eb83af8de",
+              "bytes": 318
+            },
+            "popularity_top100.npy": {
+              "sha256": "6c406393a06575ec523ef0010a182d1ee1101ffe82b634079fea5821933ce1cf",
+              "md5": "67623ede511ee7e9a0ee4e1c56deb41e",
+              "bytes": 4800128
+            },
+            "qrels.json": {
+              "sha256": "9e33a661c012d328eeeca28a31a60bfb9a9a8296c4149f35e3219303cdcc6e7b",
+              "md5": "a03d4cc28cca0db9644608a1c625d0a8",
+              "bytes": 196596
+            },
+            "queries.npy": {
+              "sha256": "87315d8682b374e496ff575b91cc4bdac1bf31c2edf94220cf50078bff8b2adc",
+              "md5": "ab82d11dd5b690a68387f1cad5edf98e",
+              "bytes": 6144128
+            },
+            "query_ids.npy": {
+              "sha256": "22704150625dca7bceecfe4fae4e719c05e8fd4920aa828c1e8f1e35836a3120",
+              "md5": "c19004e93bc7c9f91727e5f68018e1e8",
+              "bytes": 408128
+            },
+            "query_records.json": {
+              "sha256": "50d42ccc24d4291b96d71d68c4a3dba5ba047822f9e72b7f3c267caf66904fd1",
+              "md5": "219e405481ac1def35e05e0cf78db95b",
+              "bytes": 8387100
+            },
+            "raw_user_ids.npy": {
+              "sha256": "a053d8d705ac43a8f81e86d8863091612789e55c7b3c35b96fc0c6c07b73ac23",
+              "md5": "ab546f7047738c83f2c06c89e4f9940a",
+              "bytes": 793572
+            },
+            "seen.json": {
+              "sha256": "c3104a8ff21affe0673957cf84d59de71fdfba70440f0c44a9013b720e5deaf7",
+              "md5": "e8223f34f93ef6029d1ad8b7b68e6906",
+              "bytes": 9599551
+            },
+            "splits.npy": {
+              "sha256": "360c481413d36476701d4f4456039ad91d8d18101ee79b4f61deb356a3fc4b51",
+              "md5": "baa8868cf615d75651a8f2e991ee46f6",
+              "bytes": 240128
+            },
+            "targets.npy": {
+              "sha256": "ed793164385a13a95db97eeb7d10f2a7064a0fe235e93481bfc5dfd1e2564931",
+              "md5": "6b30f0ddc684c874929bb68352214e03",
+              "bytes": 48128
+            },
+            "train_item_counts.npy": {
+              "sha256": "12f1279ebdcbc2930b028e091e521ce1a81bb175f564dfed07aa956bb42f99b5",
+              "md5": "6247a155a3b792367683b389cd55a08e",
+              "bytes": 436896
+            },
+            "training_complete.json": {
+              "sha256": "6846782fceae5e52c59a908302ae0bf22a51c22c53273748a7b04722b3f45602",
+              "md5": "76cbb67330b2b21c77621cdef7db03e2",
+              "bytes": 433
+            },
+            "training_config.json": {
+              "sha256": "dbc1e685f3f4405c74349e60660d7c076403159199ec1841989300b3791422a6",
+              "md5": "c5d25a4b960d9516e2de93ab3e874bd1",
+              "bytes": 2590
+            },
+            "training_log.jsonl": {
+              "sha256": "21a255c5a698f838ddf9992513f0bcf3f8994ddc8effb9c03ede3b5e0ef833fe",
+              "md5": "8a13e67475bf032bf61342e38e0c95c0",
+              "bytes": 5685
+            }
+          }
+        },
+        "model_reference.json": {
+          "model": "trained_large_two_tower_ml32m",
+          "all_queries": 6000,
+          "exact": {
+            "validation": {
+              "n_queries": 1000,
+              "recall_at_1": 0.014,
+              "recall_at_10": 0.124,
+              "recall_at_100": 0.472,
+              "ndcg_at_10": 0.05834257783622739
+            },
+            "test": {
+              "n_queries": 5000,
+              "recall_at_1": 0.0178,
+              "recall_at_10": 0.1132,
+              "recall_at_100": 0.4562,
+              "ndcg_at_10": 0.05651578626922682
+            }
+          },
+          "popularity": {
+            "validation": {
+              "n_queries": 1000,
+              "recall_at_1": 0.01,
+              "recall_at_10": 0.062,
+              "recall_at_100": 0.243,
+              "ndcg_at_10": 0.030769020959997853
+            },
+            "test": {
+              "n_queries": 5000,
+              "recall_at_1": 0.0108,
+              "recall_at_10": 0.0528,
+              "recall_at_100": 0.2308,
+              "ndcg_at_10": 0.02851787768076864
+            }
+          },
+          "model_selection": {
+            "best_epoch": 13,
+            "best_model_validation_ndcg10": 0.06590060907091493,
+            "stop_reason": "training_time_budget",
+            "training_seconds": 900.0511491399957,
+            "test_used_for_selection": false,
+            "parameter_count": 65808128,
+            "checkpoint_sha256": "120faabdef7cedd0f5b15c1b303c5794b139ce5cda82a08bc2cc18c269db3d1a"
+          },
+          "parameter_count": 65808128,
+          "notes": [
+            "Fresh random initialization; same training positives/objective/negative sampling as smaller MLP.",
+            "Larger hidden layers and item/user dimension change capacity and compute together.",
+            "Modeldev alone selects checkpoint; export/test occurs only by explicit export-only call.",
+            "MLP uses frozen user-ID factors; unlike SASRec it does not encode newer query-time positive history."
+          ]
+        }
+      }
+    }
+  },
+  "statistics": {
+    "bootstrap": "paired percentile bootstrap over identical test query rows",
+    "resamples": 2000,
+    "seed": 42,
+    "confidence": 0.95,
+    "multiple_comparisons_adjusted": false,
+    "scope": "Fixed checkpoints and index builds; no training seed uncertainty and no timing confidence claim."
+  },
+  "notes": [
+    "Configuration selection uses validation filtered ANN Recall@10 and filtered end-to-end singleton latency.",
+    "All test-parameter curves are exploratory; selected tables use the predeclared validation selection rule.",
+    "PQ matches subvector width and bits rather than literal m. Dimensions and query encoding differ, so comparisons are descriptive, not causal architecture effects.",
+    "Latency excludes model encoding and includes ANN search, exact rerank when enabled, history exclusion and padding.",
+    "Batch throughput is for groups with identical fetch sizes and maximum32, often much smaller than32.",
+    "Retained serialized index storage and optional raw vectors are not peak RAM.",
+    "There is no raw/rerank top100-set invariant after overfetch and history exclusion.",
+    "Independent GPU/PyTorch reference may reorder float32 near-ties; reference metric tolerance is absolute1e-5."
+  ]
+}

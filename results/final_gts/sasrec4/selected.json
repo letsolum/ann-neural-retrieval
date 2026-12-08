@@ -1,0 +1,146 @@
+[
+  {
+    "target_validation_recall_at_10": 0.9,
+    "target_metric": "filtered_ann_recall_at_10",
+    "selected": "hnsw_m16_efSearch32",
+    "validation": {
+      "n_queries": 1000,
+      "n_timed_queries": 100,
+      "ann_recall_at_10": 0.9384000000000001,
+      "ann_recall_at_100": 0.7535599999999999,
+      "filtered_ann_recall_at_10": 0.907,
+      "filtered_ann_recall_at_100": 0.67034,
+      "ndcg_at_10": 0.05555526308475478,
+      "relevance_recall_at_10": 0.103,
+      "relevance_recall_at_100": 0.289,
+      "judged_queries": 1000,
+      "returned_count_mean": 99.922,
+      "latency_mean_ms": 0.3782918,
+      "latency_p50_ms": 0.33388300000000004,
+      "latency_p95_ms": 0.6653566,
+      "latency_mean_ms_repeats": [
+        0.3690039300000001,
+        0.3718338500000001,
+        0.39403762
+      ]
+    },
+    "test": {
+      "n_queries": 5000,
+      "n_timed_queries": 100,
+      "ann_recall_at_10": 0.9395400000000002,
+      "ann_recall_at_100": 0.751622,
+      "filtered_ann_recall_at_10": 0.90894,
+      "filtered_ann_recall_at_100": 0.668176,
+      "ndcg_at_10": 0.053316792851746744,
+      "relevance_recall_at_10": 0.0968,
+      "relevance_recall_at_100": 0.2964,
+      "judged_queries": 5000,
+      "returned_count_mean": 99.9628,
+      "latency_mean_ms": 0.3767657966666667,
+      "latency_p50_ms": 0.3076145,
+      "latency_p95_ms": 0.8713543500000002,
+      "latency_mean_ms_repeats": [
+        0.37194536000000006,
+        0.37208752999999994,
+        0.3862644999999999
+      ]
+    },
+    "selection_rule": "min validation filtered end-to-end mean latency subject to filtered ANN Recall@10 threshold"
+  },
+  {
+    "target_validation_recall_at_10": 0.95,
+    "target_metric": "filtered_ann_recall_at_10",
+    "selected": "hnsw_m16_efSearch64",
+    "validation": {
+      "n_queries": 1000,
+      "n_timed_queries": 100,
+      "ann_recall_at_10": 0.9769000000000001,
+      "ann_recall_at_100": 0.87703,
+      "filtered_ann_recall_at_10": 0.9589000000000001,
+      "filtered_ann_recall_at_100": 0.81271,
+      "ndcg_at_10": 0.05633171359855685,
+      "relevance_recall_at_10": 0.104,
+      "relevance_recall_at_100": 0.305,
+      "judged_queries": 1000,
+      "returned_count_mean": 99.993,
+      "latency_mean_ms": 0.44736274,
+      "latency_p50_ms": 0.400467,
+      "latency_p95_ms": 0.7688271000000001,
+      "latency_mean_ms_repeats": [
+        0.4532742500000001,
+        0.4400591599999999,
+        0.44875481000000017
+      ]
+    },
+    "test": {
+      "n_queries": 5000,
+      "n_timed_queries": 100,
+      "ann_recall_at_10": 0.9764400000000002,
+      "ann_recall_at_100": 0.874416,
+      "filtered_ann_recall_at_10": 0.96036,
+      "filtered_ann_recall_at_100": 0.808176,
+      "ndcg_at_10": 0.053826015799500075,
+      "relevance_recall_at_10": 0.0988,
+      "relevance_recall_at_100": 0.3252,
+      "judged_queries": 5000,
+      "returned_count_mean": 99.9984,
+      "latency_mean_ms": 0.4439428566666667,
+      "latency_p50_ms": 0.382412,
+      "latency_p95_ms": 0.9460493500000001,
+      "latency_mean_ms_repeats": [
+        0.44994674999999984,
+        0.43802933000000005,
+        0.44385248999999993
+      ]
+    },
+    "selection_rule": "min validation filtered end-to-end mean latency subject to filtered ANN Recall@10 threshold"
+  },
+  {
+    "target_validation_recall_at_10": 0.99,
+    "target_metric": "filtered_ann_recall_at_10",
+    "selected": "ivfflat_nprobe64",
+    "validation": {
+      "n_queries": 1000,
+      "n_timed_queries": 100,
+      "ann_recall_at_10": 0.9997999999999999,
+      "ann_recall_at_100": 0.99972,
+      "filtered_ann_recall_at_10": 0.9997,
+      "filtered_ann_recall_at_100": 0.9994,
+      "ndcg_at_10": 0.05572927482472807,
+      "relevance_recall_at_10": 0.103,
+      "relevance_recall_at_100": 0.331,
+      "judged_queries": 1000,
+      "returned_count_mean": 100.0,
+      "latency_mean_ms": 0.7467858466666667,
+      "latency_p50_ms": 0.6586135,
+      "latency_p95_ms": 1.19677745,
+      "latency_mean_ms_repeats": [
+        0.7333997299999999,
+        0.7536844000000003,
+        0.7532734099999999
+      ]
+    },
+    "test": {
+      "n_queries": 5000,
+      "n_timed_queries": 100,
+      "ann_recall_at_10": 0.9999,
+      "ann_recall_at_100": 0.9995800000000001,
+      "filtered_ann_recall_at_10": 0.9998799999999999,
+      "filtered_ann_recall_at_100": 0.999294,
+      "ndcg_at_10": 0.054273485153218996,
+      "relevance_recall_at_10": 0.0988,
+      "relevance_recall_at_100": 0.3384,
+      "judged_queries": 5000,
+      "returned_count_mean": 100.0,
+      "latency_mean_ms": 0.7481516066666667,
+      "latency_p50_ms": 0.603461,
+      "latency_p95_ms": 1.635821,
+      "latency_mean_ms_repeats": [
+        0.7421370900000003,
+        0.7500679300000002,
+        0.7522498
+      ]
+    },
+    "selection_rule": "min validation filtered end-to-end mean latency subject to filtered ANN Recall@10 threshold"
+  }
+]

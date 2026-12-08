@@ -1,0 +1,58 @@
+{
+  "model": "sasrec_sampled_softmax_ml32m",
+  "exact": {
+    "validation": {
+      "n_queries": 1000,
+      "recall_at_1": 0.021,
+      "recall_at_10": 0.103,
+      "recall_at_100": 0.331,
+      "ndcg_at_10": 0.055729274824728066
+    },
+    "test": {
+      "n_queries": 5000,
+      "recall_at_1": 0.0214,
+      "recall_at_10": 0.0988,
+      "recall_at_100": 0.3386,
+      "ndcg_at_10": 0.054273485153218996
+    }
+  },
+  "popularity": {
+    "validation": {
+      "n_queries": 1000,
+      "recall_at_1": 0.01,
+      "recall_at_10": 0.042,
+      "recall_at_100": 0.171,
+      "ndcg_at_10": 0.02260713297676047
+    },
+    "test": {
+      "n_queries": 5000,
+      "recall_at_1": 0.0066,
+      "recall_at_10": 0.036,
+      "recall_at_100": 0.1588,
+      "ndcg_at_10": 0.018664082668682667
+    }
+  },
+  "model_selection": {
+    "best_epoch": 3,
+    "selection_metric": "model_validation_ndcg_at_10",
+    "best_metric": 0.0645503800718147,
+    "initial_metrics": {
+      "n_queries": 500,
+      "recall_at_1": 0.0,
+      "recall_at_10": 0.0,
+      "recall_at_100": 0.0,
+      "ndcg_at_10": 0.0
+    },
+    "stop_reason": "early_stopping",
+    "training_seconds": 220.48240374797024,
+    "model_validation_users": 500,
+    "test_used_for_selection": false
+  },
+  "export_query_records_sha256": "244ab39253995de23fe5612a6dcd74f263d02f37057f2fd515d9ffcdf48df136",
+  "frozen_training_directory": "data/recsys_ml32m/gts_sasrec4",
+  "notes": [
+    "Trained from scratch; SASRec-style architecture with sampled-softmax, not gSASRec loss reproduction.",
+    "Positive histories strictly precede query time; test histories may legally include earlier validation-time positives."
+  ],
+  "all_queries": 6000
+}

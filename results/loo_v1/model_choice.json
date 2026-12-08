@@ -1,0 +1,95 @@
+{
+  "chosen_model": "sasrec4",
+  "selection_metric": "model_validation_ndcg_at_10",
+  "model_validation_users": 500,
+  "candidate_validation_scores": {
+    "sasrec2": 0.11299330083849526,
+    "sasrec4": 0.11383651818797746,
+    "als": 0.08764132933284838,
+    "twotower": 0.05152436667559473,
+    "twotower_large": 0.06590060907091493
+  },
+  "checkpoints": {
+    "sasrec2": {
+      "complete": true,
+      "model_selection": {
+        "best_epoch": 4,
+        "selection_metric": "model_validation_ndcg_at_10",
+        "best_metric": 0.11299330083849526,
+        "initial_metrics": {
+          "n_queries": 500,
+          "recall_at_1": 0.0,
+          "recall_at_10": 0.0,
+          "recall_at_100": 0.0,
+          "ndcg_at_10": 0.0
+        },
+        "stop_reason": "early_stopping",
+        "training_seconds": 181.03799313300988,
+        "model_validation_users": 500,
+        "test_used_for_selection": false
+      },
+      "test_evaluated": false,
+      "export_deferred": true,
+      "checkpoint_sha256": "91982f75a1084d196822e61371a3f5aa9b2f74a4d3e34f5bd25d878f31420763"
+    },
+    "sasrec4": {
+      "complete": true,
+      "model_selection": {
+        "best_epoch": 10,
+        "selection_metric": "model_validation_ndcg_at_10",
+        "best_metric": 0.11383651818797746,
+        "initial_metrics": {
+          "n_queries": 500,
+          "recall_at_1": 0.0,
+          "recall_at_10": 0.0,
+          "recall_at_100": 0.0,
+          "ndcg_at_10": 0.0
+        },
+        "stop_reason": "early_stopping",
+        "training_seconds": 460.94132760301,
+        "model_validation_users": 500,
+        "test_used_for_selection": false
+      },
+      "test_evaluated": false,
+      "export_deferred": true,
+      "checkpoint_sha256": "b40529218cddccd76cda0104c67848c9accd1d763b692176b51cc2e6b518c293"
+    },
+    "twotower_large": {
+      "complete": true,
+      "export_deferred": true,
+      "test_evaluated": false,
+      "model_selection": {
+        "best_epoch": 13,
+        "best_model_validation_ndcg10": 0.06590060907091493,
+        "stop_reason": "training_time_budget",
+        "training_seconds": 900.0511491399957,
+        "test_used_for_selection": false,
+        "parameter_count": 65808128,
+        "checkpoint_sha256": "120faabdef7cedd0f5b15c1b303c5794b139ce5cda82a08bc2cc18c269db3d1a"
+      }
+    }
+  },
+  "fresh_test": {
+    "seed": 20261209,
+    "counts": {
+      "model_validation": 500,
+      "validation": 1000,
+      "test": 5000
+    },
+    "additional_excluded_cohorts_sha256": {
+      "data/recsys_ml32m/evaluation_v2/query_records.json": "832df4aa61f8af1befb3c0e94748ae9fa2ad94be5f171f5321bf11c4f9d812a5"
+    },
+    "source_records_sha256": "00a8ab371c43adcb91eaa0f80810ed0c45b8667a5e96df64789b2b897ec02d6b",
+    "records_sha256": "50d42ccc24d4291b96d71d68c4a3dba5ba047822f9e72b7f3c267caf66904fd1",
+    "excluded_previous_query_users": 11500,
+    "old_new_test_user_overlap": 0,
+    "model_and_ann_validation_preserved": true,
+    "reason": "Initial test was inspected and motivated a stronger model; final cohort is newly frozen before model comparison.",
+    "selection_uses_predictions": false,
+    "positive_history": "zero-based warm catalog item IDs, rating>=4, timestamp strictly before target; sorted time then raw movieId",
+    "test_metrics_must_remain_uninspected_until_model_selection": true
+  },
+  "decision_utc": "2026-12-08T17:13:32.931616+00:00",
+  "final_test_metrics_evaluated_at_decision": false,
+  "note": "Depth comparison uses fixed validation; v3 is disjoint from all earlier inspected test users. One training seed per candidate."
+}

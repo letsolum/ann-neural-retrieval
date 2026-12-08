@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.DS_Store
+data/
+external/
+results/recheck*/
+report/report.aux
+report/report.log
+report/report.out
+report/report.tex

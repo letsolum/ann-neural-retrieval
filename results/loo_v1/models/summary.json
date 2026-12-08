@@ -1,0 +1,767 @@
+{
+  "sources": {
+    "SASRec-2": {
+      "path": "data/recsys_ml32m/final_sasrec2",
+      "model": "sasrec_sampled_softmax_ml32m",
+      "manifest_sha256": "9507aec7217e983845b819ef25f6de9460ea4c1606c0f5ec51a84c7836144f8b",
+      "predictions_sha256": "bcf751cc6e2acaaa721ba7d946fa82590b7448cb34f56676d9ddea92f364e6fa",
+      "model_selection": {
+        "best_epoch": 4,
+        "selection_metric": "model_validation_ndcg_at_10",
+        "best_metric": 0.11299330083849526,
+        "initial_metrics": {
+          "n_queries": 500,
+          "recall_at_1": 0.0,
+          "recall_at_10": 0.0,
+          "recall_at_100": 0.0,
+          "ndcg_at_10": 0.0
+        },
+        "stop_reason": "early_stopping",
+        "training_seconds": 181.03799313300988,
+        "model_validation_users": 500,
+        "test_used_for_selection": false
+      },
+      "counts": {
+        "items": 54596,
+        "queries": 6000,
+        "validation": 1000,
+        "test": 5000
+      }
+    },
+    "SASRec-4": {
+      "path": "data/recsys_ml32m/final_sasrec4",
+      "model": "sasrec_sampled_softmax_ml32m",
+      "manifest_sha256": "0eec7fb599fad21feb85ea9f9302341d17db9bf9f5bd9aaf501337707af7281a",
+      "predictions_sha256": "24a320fd9c0895880291347093cddf43ccbfdd0d349f25ab91397a530fab3df8",
+      "model_selection": {
+        "best_epoch": 10,
+        "selection_metric": "model_validation_ndcg_at_10",
+        "best_metric": 0.11383651818797746,
+        "initial_metrics": {
+          "n_queries": 500,
+          "recall_at_1": 0.0,
+          "recall_at_10": 0.0,
+          "recall_at_100": 0.0,
+          "ndcg_at_10": 0.0
+        },
+        "stop_reason": "early_stopping",
+        "training_seconds": 460.94132760301,
+        "model_validation_users": 500,
+        "test_used_for_selection": false
+      },
+      "counts": {
+        "items": 54596,
+        "queries": 6000,
+        "validation": 1000,
+        "test": 5000
+      }
+    },
+    "ALS": {
+      "path": "data/recsys_ml32m/final_als",
+      "model": "implicit_ALS_control_ml32m",
+      "manifest_sha256": "1ae60ce2a74265994a1d9375b2af417ea88dfd8c9b5cb8b1d1e45c0dfb570fd1",
+      "predictions_sha256": "4a247d0274a94a5d9be1ced36b686e9aaf9b3a9dce052c2b0fb176be81a1c684",
+      "model_selection": {
+        "best": {
+          "alpha": 10.0,
+          "factors": 128,
+          "regularization": 0.1,
+          "iterations": 20,
+          "use_gpu": false,
+          "cpu_threads": 8,
+          "training_seconds": 55.475839580991305,
+          "model_validation": {
+            "n_queries": 500,
+            "recall_at_1": 0.036,
+            "recall_at_10": 0.16,
+            "recall_at_100": 0.504,
+            "ndcg_at_10": 0.08764132933284838
+          },
+          "new_best": true,
+          "gpu_fallback_reason": null
+        },
+        "selection_metric": "model_validation_ndcg_at_10",
+        "test_used_for_selection": false
+      },
+      "counts": {
+        "items": 54596,
+        "training_users": 198361,
+        "training_positive_pairs": 15422519,
+        "queries": 6000,
+        "validation": 1000,
+        "test": 5000
+      }
+    },
+    "Two-tower MLP": {
+      "path": "data/recsys_ml32m/final_twotower",
+      "model": "trained_two_tower_ml32m_frozen_fresh_evaluation",
+      "manifest_sha256": "a7d5f55cba42eb105d11c97a7a5bfbc422d52007bb0272c7f9d5f7069bd63c0e",
+      "predictions_sha256": "8cfa734af670b0c86198bc7514a79a6d96125b9f9301b7ab83875e9b21a7153d",
+      "model_selection": {
+        "best_epoch": 4,
+        "selection_metric": "model_validation_ndcg_at_10",
+        "best_metric": 0.05152436667559473,
+        "initial_metrics": {
+          "n_queries": 500,
+          "recall_at_1": 0.0,
+          "recall_at_10": 0.002,
+          "recall_at_100": 0.006,
+          "ndcg_at_10": 0.0007124143742160444
+        },
+        "stop_reason": "early_stopping",
+        "training_seconds": 211.27233126194915,
+        "model_validation_users": 500,
+        "test_used_for_selection": false
+      },
+      "counts": {
+        "items": 54596,
+        "queries": 6000,
+        "training_users": 198361,
+        "validation": 1000,
+        "test": 5000
+      }
+    },
+    "Two-tower large": {
+      "path": "data/recsys_ml32m/twotower_large",
+      "model": "trained_large_two_tower_ml32m",
+      "manifest_sha256": "a460c7a02508e4a0e1a0bd3ff422ee1d07a29bdb6820efb6c7f19f896ad290d8",
+      "predictions_sha256": "82739f42083e4acc49856dcf2d614d89ea83a45556ef94e02c2d687c8ebf5292",
+      "model_selection": {
+        "best_epoch": 13,
+        "best_model_validation_ndcg10": 0.06590060907091493,
+        "stop_reason": "training_time_budget",
+        "training_seconds": 900.0511491399957,
+        "test_used_for_selection": false,
+        "parameter_count": 65808128,
+        "checkpoint_sha256": "120faabdef7cedd0f5b15c1b303c5794b139ce5cda82a08bc2cc18c269db3d1a"
+      },
+      "counts": {
+        "items": 54596,
+        "training_users": 198361,
+        "queries": 6000,
+        "validation": 1000,
+        "test": 5000
+      }
+    }
+  },
+  "protocol_checks_passed": true,
+  "anchor": "SASRec-4",
+  "table": [
+    {
+      "split": "validation",
+      "model": "SASRec-2",
+      "n_queries": 1000,
+      "recall_at_1": 0.033,
+      "recall_at_10": 0.184,
+      "recall_at_100": 0.583,
+      "ndcg_at_10": 0.09791739033196649,
+      "hits_at_1": 33,
+      "hits_at_10": 184,
+      "hits_at_100": 583
+    },
+    {
+      "split": "validation",
+      "model": "SASRec-4",
+      "n_queries": 1000,
+      "recall_at_1": 0.036,
+      "recall_at_10": 0.198,
+      "recall_at_100": 0.591,
+      "ndcg_at_10": 0.10355155743136715,
+      "hits_at_1": 36,
+      "hits_at_10": 198,
+      "hits_at_100": 591
+    },
+    {
+      "split": "validation",
+      "model": "ALS",
+      "n_queries": 1000,
+      "recall_at_1": 0.02,
+      "recall_at_10": 0.13,
+      "recall_at_100": 0.488,
+      "ndcg_at_10": 0.06663758312370308,
+      "hits_at_1": 20,
+      "hits_at_10": 130,
+      "hits_at_100": 488
+    },
+    {
+      "split": "validation",
+      "model": "Two-tower MLP",
+      "n_queries": 1000,
+      "recall_at_1": 0.011,
+      "recall_at_10": 0.086,
+      "recall_at_100": 0.392,
+      "ndcg_at_10": 0.03885001065183556,
+      "hits_at_1": 11,
+      "hits_at_10": 86,
+      "hits_at_100": 392
+    },
+    {
+      "split": "validation",
+      "model": "Two-tower large",
+      "n_queries": 1000,
+      "recall_at_1": 0.014,
+      "recall_at_10": 0.124,
+      "recall_at_100": 0.472,
+      "ndcg_at_10": 0.05834257783622739,
+      "hits_at_1": 14,
+      "hits_at_10": 124,
+      "hits_at_100": 472
+    },
+    {
+      "split": "validation",
+      "model": "Popularity",
+      "n_queries": 1000,
+      "recall_at_1": 0.01,
+      "recall_at_10": 0.062,
+      "recall_at_100": 0.243,
+      "ndcg_at_10": 0.030769020959997853,
+      "hits_at_1": 10,
+      "hits_at_10": 62,
+      "hits_at_100": 243
+    },
+    {
+      "split": "test",
+      "model": "SASRec-2",
+      "n_queries": 5000,
+      "recall_at_1": 0.0342,
+      "recall_at_10": 0.179,
+      "recall_at_100": 0.5604,
+      "ndcg_at_10": 0.09543031799570174,
+      "hits_at_1": 171,
+      "hits_at_10": 895,
+      "hits_at_100": 2802
+    },
+    {
+      "split": "test",
+      "model": "SASRec-4",
+      "n_queries": 5000,
+      "recall_at_1": 0.0382,
+      "recall_at_10": 0.1874,
+      "recall_at_100": 0.5736,
+      "ndcg_at_10": 0.10044761063460485,
+      "hits_at_1": 191,
+      "hits_at_10": 937,
+      "hits_at_100": 2868
+    },
+    {
+      "split": "test",
+      "model": "ALS",
+      "n_queries": 5000,
+      "recall_at_1": 0.0188,
+      "recall_at_10": 0.1138,
+      "recall_at_100": 0.4416,
+      "ndcg_at_10": 0.058812003377299076,
+      "hits_at_1": 94,
+      "hits_at_10": 569,
+      "hits_at_100": 2208
+    },
+    {
+      "split": "test",
+      "model": "Two-tower MLP",
+      "n_queries": 5000,
+      "recall_at_1": 0.0154,
+      "recall_at_10": 0.0914,
+      "recall_at_100": 0.3756,
+      "ndcg_at_10": 0.0467844763914273,
+      "hits_at_1": 77,
+      "hits_at_10": 457,
+      "hits_at_100": 1878
+    },
+    {
+      "split": "test",
+      "model": "Two-tower large",
+      "n_queries": 5000,
+      "recall_at_1": 0.0178,
+      "recall_at_10": 0.1132,
+      "recall_at_100": 0.4562,
+      "ndcg_at_10": 0.05651578626922682,
+      "hits_at_1": 89,
+      "hits_at_10": 566,
+      "hits_at_100": 2281
+    },
+    {
+      "split": "test",
+      "model": "Popularity",
+      "n_queries": 5000,
+      "recall_at_1": 0.0108,
+      "recall_at_10": 0.0528,
+      "recall_at_100": 0.2308,
+      "ndcg_at_10": 0.02851787768076864,
+      "hits_at_1": 54,
+      "hits_at_10": 264,
+      "hits_at_100": 1154
+    }
+  ],
+  "paired_bootstrap": [
+    {
+      "split": "validation",
+      "candidate": "SASRec-4",
+      "reference": "SASRec-2",
+      "metric": "recall_at_10",
+      "n_queries": 1000,
+      "candidate_mean": 0.198,
+      "reference_mean": 0.184,
+      "delta": 0.014,
+      "ci95_low": -0.008,
+      "ci95_high": 0.036
+    },
+    {
+      "split": "validation",
+      "candidate": "SASRec-4",
+      "reference": "SASRec-2",
+      "metric": "recall_at_100",
+      "n_queries": 1000,
+      "candidate_mean": 0.591,
+      "reference_mean": 0.583,
+      "delta": 0.008,
+      "ci95_low": -0.015,
+      "ci95_high": 0.03
+    },
+    {
+      "split": "validation",
+      "candidate": "SASRec-4",
+      "reference": "SASRec-2",
+      "metric": "ndcg_at_10",
+      "n_queries": 1000,
+      "candidate_mean": 0.10355155743136715,
+      "reference_mean": 0.09791739033196649,
+      "delta": 0.0056341670994006585,
+      "ci95_low": -0.006820048657142565,
+      "ci95_high": 0.017923263683137056
+    },
+    {
+      "split": "validation",
+      "candidate": "SASRec-4",
+      "reference": "ALS",
+      "metric": "recall_at_10",
+      "n_queries": 1000,
+      "candidate_mean": 0.198,
+      "reference_mean": 0.13,
+      "delta": 0.068,
+      "ci95_low": 0.039,
+      "ci95_high": 0.096
+    },
+    {
+      "split": "validation",
+      "candidate": "SASRec-4",
+      "reference": "ALS",
+      "metric": "recall_at_100",
+      "n_queries": 1000,
+      "candidate_mean": 0.591,
+      "reference_mean": 0.488,
+      "delta": 0.103,
+      "ci95_low": 0.069,
+      "ci95_high": 0.136
+    },
+    {
+      "split": "validation",
+      "candidate": "SASRec-4",
+      "reference": "ALS",
+      "metric": "ndcg_at_10",
+      "n_queries": 1000,
+      "candidate_mean": 0.10355155743136715,
+      "reference_mean": 0.06663758312370308,
+      "delta": 0.03691397430766407,
+      "ci95_low": 0.02073907306150602,
+      "ci95_high": 0.05328007448014628
+    },
+    {
+      "split": "validation",
+      "candidate": "SASRec-4",
+      "reference": "Two-tower MLP",
+      "metric": "recall_at_10",
+      "n_queries": 1000,
+      "candidate_mean": 0.198,
+      "reference_mean": 0.086,
+      "delta": 0.112,
+      "ci95_low": 0.085,
+      "ci95_high": 0.14002499999999987
+    },
+    {
+      "split": "validation",
+      "candidate": "SASRec-4",
+      "reference": "Two-tower MLP",
+      "metric": "recall_at_100",
+      "n_queries": 1000,
+      "candidate_mean": 0.591,
+      "reference_mean": 0.392,
+      "delta": 0.199,
+      "ci95_low": 0.164975,
+      "ci95_high": 0.235
+    },
+    {
+      "split": "validation",
+      "candidate": "SASRec-4",
+      "reference": "Two-tower MLP",
+      "metric": "ndcg_at_10",
+      "n_queries": 1000,
+      "candidate_mean": 0.10355155743136715,
+      "reference_mean": 0.03885001065183556,
+      "delta": 0.06470154677953158,
+      "ci95_low": 0.04978612166211907,
+      "ci95_high": 0.08149889584446211
+    },
+    {
+      "split": "validation",
+      "candidate": "SASRec-4",
+      "reference": "Two-tower large",
+      "metric": "recall_at_10",
+      "n_queries": 1000,
+      "candidate_mean": 0.198,
+      "reference_mean": 0.124,
+      "delta": 0.074,
+      "ci95_low": 0.046,
+      "ci95_high": 0.10202499999999985
+    },
+    {
+      "split": "validation",
+      "candidate": "SASRec-4",
+      "reference": "Two-tower large",
+      "metric": "recall_at_100",
+      "n_queries": 1000,
+      "candidate_mean": 0.591,
+      "reference_mean": 0.472,
+      "delta": 0.119,
+      "ci95_low": 0.086,
+      "ci95_high": 0.153
+    },
+    {
+      "split": "validation",
+      "candidate": "SASRec-4",
+      "reference": "Two-tower large",
+      "metric": "ndcg_at_10",
+      "n_queries": 1000,
+      "candidate_mean": 0.10355155743136715,
+      "reference_mean": 0.05834257783622739,
+      "delta": 0.04520897959513975,
+      "ci95_low": 0.02991993375998208,
+      "ci95_high": 0.0614972170473772
+    },
+    {
+      "split": "validation",
+      "candidate": "SASRec-4",
+      "reference": "Popularity",
+      "metric": "recall_at_10",
+      "n_queries": 1000,
+      "candidate_mean": 0.198,
+      "reference_mean": 0.062,
+      "delta": 0.136,
+      "ci95_low": 0.108,
+      "ci95_high": 0.165
+    },
+    {
+      "split": "validation",
+      "candidate": "SASRec-4",
+      "reference": "Popularity",
+      "metric": "recall_at_100",
+      "n_queries": 1000,
+      "candidate_mean": 0.591,
+      "reference_mean": 0.243,
+      "delta": 0.348,
+      "ci95_low": 0.312,
+      "ci95_high": 0.3830249999999999
+    },
+    {
+      "split": "validation",
+      "candidate": "SASRec-4",
+      "reference": "Popularity",
+      "metric": "ndcg_at_10",
+      "n_queries": 1000,
+      "candidate_mean": 0.10355155743136715,
+      "reference_mean": 0.030769020959997853,
+      "delta": 0.0727825364713693,
+      "ci95_low": 0.056542515394469944,
+      "ci95_high": 0.08939867224283841
+    },
+    {
+      "split": "test",
+      "candidate": "SASRec-4",
+      "reference": "SASRec-2",
+      "metric": "recall_at_10",
+      "n_queries": 5000,
+      "candidate_mean": 0.1874,
+      "reference_mean": 0.179,
+      "delta": 0.0084,
+      "ci95_low": -0.0006,
+      "ci95_high": 0.0174
+    },
+    {
+      "split": "test",
+      "candidate": "SASRec-4",
+      "reference": "SASRec-2",
+      "metric": "recall_at_100",
+      "n_queries": 5000,
+      "candidate_mean": 0.5736,
+      "reference_mean": 0.5604,
+      "delta": 0.0132,
+      "ci95_low": 0.0032,
+      "ci95_high": 0.023
+    },
+    {
+      "split": "test",
+      "candidate": "SASRec-4",
+      "reference": "SASRec-2",
+      "metric": "ndcg_at_10",
+      "n_queries": 5000,
+      "candidate_mean": 0.10044761063460485,
+      "reference_mean": 0.09543031799570174,
+      "delta": 0.0050172926389031045,
+      "ci95_low": 7.22823513773052e-05,
+      "ci95_high": 0.009861330363391258
+    },
+    {
+      "split": "test",
+      "candidate": "SASRec-4",
+      "reference": "ALS",
+      "metric": "recall_at_10",
+      "n_queries": 5000,
+      "candidate_mean": 0.1874,
+      "reference_mean": 0.1138,
+      "delta": 0.0736,
+      "ci95_low": 0.0614,
+      "ci95_high": 0.0858
+    },
+    {
+      "split": "test",
+      "candidate": "SASRec-4",
+      "reference": "ALS",
+      "metric": "recall_at_100",
+      "n_queries": 5000,
+      "candidate_mean": 0.5736,
+      "reference_mean": 0.4416,
+      "delta": 0.132,
+      "ci95_low": 0.1164,
+      "ci95_high": 0.14720499999999997
+    },
+    {
+      "split": "test",
+      "candidate": "SASRec-4",
+      "reference": "ALS",
+      "metric": "ndcg_at_10",
+      "n_queries": 5000,
+      "candidate_mean": 0.10044761063460485,
+      "reference_mean": 0.058812003377299076,
+      "delta": 0.041635607257305786,
+      "ci95_low": 0.03442401184145078,
+      "ci95_high": 0.048730392758501655
+    },
+    {
+      "split": "test",
+      "candidate": "SASRec-4",
+      "reference": "Two-tower MLP",
+      "metric": "recall_at_10",
+      "n_queries": 5000,
+      "candidate_mean": 0.1874,
+      "reference_mean": 0.0914,
+      "delta": 0.096,
+      "ci95_low": 0.084,
+      "ci95_high": 0.10800499999999998
+    },
+    {
+      "split": "test",
+      "candidate": "SASRec-4",
+      "reference": "Two-tower MLP",
+      "metric": "recall_at_100",
+      "n_queries": 5000,
+      "candidate_mean": 0.5736,
+      "reference_mean": 0.3756,
+      "delta": 0.198,
+      "ci95_low": 0.18319,
+      "ci95_high": 0.2138
+    },
+    {
+      "split": "test",
+      "candidate": "SASRec-4",
+      "reference": "Two-tower MLP",
+      "metric": "ndcg_at_10",
+      "n_queries": 5000,
+      "candidate_mean": 0.10044761063460485,
+      "reference_mean": 0.0467844763914273,
+      "delta": 0.05366313424317755,
+      "ci95_low": 0.04608939395514413,
+      "ci95_high": 0.06097793885530037
+    },
+    {
+      "split": "test",
+      "candidate": "SASRec-4",
+      "reference": "Two-tower large",
+      "metric": "recall_at_10",
+      "n_queries": 5000,
+      "candidate_mean": 0.1874,
+      "reference_mean": 0.1132,
+      "delta": 0.0742,
+      "ci95_low": 0.062,
+      "ci95_high": 0.08660999999999994
+    },
+    {
+      "split": "test",
+      "candidate": "SASRec-4",
+      "reference": "Two-tower large",
+      "metric": "recall_at_100",
+      "n_queries": 5000,
+      "candidate_mean": 0.5736,
+      "reference_mean": 0.4562,
+      "delta": 0.1174,
+      "ci95_low": 0.1032,
+      "ci95_high": 0.1322
+    },
+    {
+      "split": "test",
+      "candidate": "SASRec-4",
+      "reference": "Two-tower large",
+      "metric": "ndcg_at_10",
+      "n_queries": 5000,
+      "candidate_mean": 0.10044761063460485,
+      "reference_mean": 0.05651578626922682,
+      "delta": 0.043931824365378035,
+      "ci95_low": 0.03658812966674866,
+      "ci95_high": 0.0511711601244627
+    },
+    {
+      "split": "test",
+      "candidate": "SASRec-4",
+      "reference": "Popularity",
+      "metric": "recall_at_10",
+      "n_queries": 5000,
+      "candidate_mean": 0.1874,
+      "reference_mean": 0.0528,
+      "delta": 0.1346,
+      "ci95_low": 0.1218,
+      "ci95_high": 0.1464
+    },
+    {
+      "split": "test",
+      "candidate": "SASRec-4",
+      "reference": "Popularity",
+      "metric": "recall_at_100",
+      "n_queries": 5000,
+      "candidate_mean": 0.5736,
+      "reference_mean": 0.2308,
+      "delta": 0.3428,
+      "ci95_low": 0.3266,
+      "ci95_high": 0.3584
+    },
+    {
+      "split": "test",
+      "candidate": "SASRec-4",
+      "reference": "Popularity",
+      "metric": "ndcg_at_10",
+      "n_queries": 5000,
+      "candidate_mean": 0.10044761063460485,
+      "reference_mean": 0.02851787768076864,
+      "delta": 0.07192973295383621,
+      "ci95_low": 0.06426913493823885,
+      "ci95_high": 0.07915400510272078
+    }
+  ],
+  "bootstrap_resamples": 2000,
+  "seed": 42,
+  "notes": [
+    "All models were selected using the frozen model-development validation group before this fresh test comparison.",
+    "Queries, targets, item catalog, full seen exclusions, qrels and Popularity predictions are checked identical.",
+    "SASRec consumes the latest positive history before query time; ALS and MLP use frozen training-time user factors.",
+    "This is an end-to-end serving comparison, NOT a pure architecture ablation with identical query information.",
+    "Paired bootstrap resamples query/user rows together across models. CIs are marginal 95%, not corrected for multiple comparisons.",
+    "Metrics rank the full eligible catalog, not sampled negatives; each query has one positive held-out target.",
+    "The original weaker-model test cohort motivated model development; the present fresh cohort must not be used for further model selection."
+  ],
+  "pre_test_selection": {
+    "path": "results/final/model_choice.json",
+    "sha256": "f719c69b03b377a3e9217b4ef298e993576fe71d9685593e7229ee3533d824c5",
+    "content": {
+      "chosen_model": "sasrec4",
+      "selection_metric": "model_validation_ndcg_at_10",
+      "model_validation_users": 500,
+      "candidate_validation_scores": {
+        "sasrec2": 0.11299330083849526,
+        "sasrec4": 0.11383651818797746,
+        "als": 0.08764132933284838,
+        "twotower": 0.05152436667559473,
+        "twotower_large": 0.06590060907091493
+      },
+      "checkpoints": {
+        "sasrec2": {
+          "complete": true,
+          "model_selection": {
+            "best_epoch": 4,
+            "selection_metric": "model_validation_ndcg_at_10",
+            "best_metric": 0.11299330083849526,
+            "initial_metrics": {
+              "n_queries": 500,
+              "recall_at_1": 0.0,
+              "recall_at_10": 0.0,
+              "recall_at_100": 0.0,
+              "ndcg_at_10": 0.0
+            },
+            "stop_reason": "early_stopping",
+            "training_seconds": 181.03799313300988,
+            "model_validation_users": 500,
+            "test_used_for_selection": false
+          },
+          "test_evaluated": false,
+          "export_deferred": true,
+          "checkpoint_sha256": "91982f75a1084d196822e61371a3f5aa9b2f74a4d3e34f5bd25d878f31420763"
+        },
+        "sasrec4": {
+          "complete": true,
+          "model_selection": {
+            "best_epoch": 10,
+            "selection_metric": "model_validation_ndcg_at_10",
+            "best_metric": 0.11383651818797746,
+            "initial_metrics": {
+              "n_queries": 500,
+              "recall_at_1": 0.0,
+              "recall_at_10": 0.0,
+              "recall_at_100": 0.0,
+              "ndcg_at_10": 0.0
+            },
+            "stop_reason": "early_stopping",
+            "training_seconds": 460.94132760301,
+            "model_validation_users": 500,
+            "test_used_for_selection": false
+          },
+          "test_evaluated": false,
+          "export_deferred": true,
+          "checkpoint_sha256": "b40529218cddccd76cda0104c67848c9accd1d763b692176b51cc2e6b518c293"
+        },
+        "twotower_large": {
+          "complete": true,
+          "export_deferred": true,
+          "test_evaluated": false,
+          "model_selection": {
+            "best_epoch": 13,
+            "best_model_validation_ndcg10": 0.06590060907091493,
+            "stop_reason": "training_time_budget",
+            "training_seconds": 900.0511491399957,
+            "test_used_for_selection": false,
+            "parameter_count": 65808128,
+            "checkpoint_sha256": "120faabdef7cedd0f5b15c1b303c5794b139ce5cda82a08bc2cc18c269db3d1a"
+          }
+        }
+      },
+      "fresh_test": {
+        "seed": 20261209,
+        "counts": {
+          "model_validation": 500,
+          "validation": 1000,
+          "test": 5000
+        },
+        "additional_excluded_cohorts_sha256": {
+          "data/recsys_ml32m/evaluation_v2/query_records.json": "832df4aa61f8af1befb3c0e94748ae9fa2ad94be5f171f5321bf11c4f9d812a5"
+        },
+        "source_records_sha256": "00a8ab371c43adcb91eaa0f80810ed0c45b8667a5e96df64789b2b897ec02d6b",
+        "records_sha256": "50d42ccc24d4291b96d71d68c4a3dba5ba047822f9e72b7f3c267caf66904fd1",
+        "excluded_previous_query_users": 11500,
+        "old_new_test_user_overlap": 0,
+        "model_and_ann_validation_preserved": true,
+        "reason": "Initial test was inspected and motivated a stronger model; final cohort is newly frozen before model comparison.",
+        "selection_uses_predictions": false,
+        "positive_history": "zero-based warm catalog item IDs, rating>=4, timestamp strictly before target; sorted time then raw movieId",
+        "test_metrics_must_remain_uninspected_until_model_selection": true
+      },
+      "decision_utc": "2026-12-08T17:13:32.931616+00:00",
+      "final_test_metrics_evaluated_at_decision": false,
+      "note": "Depth comparison uses fixed validation; v3 is disjoint from all earlier inspected test users. One training seed per candidate."
+    }
+  }
+}

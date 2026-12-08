@@ -1,0 +1,30 @@
+{
+  "global_cutoff_timestamp": 1641766990,
+  "train_max": 1641766987,
+  "target_min": 1641773217,
+  "all_train_before_cutoff": true,
+  "all_targets_warm_and_at_or_after_cutoff": true,
+  "no_target_in_seen_or_context": true,
+  "disjoint_groups": true,
+  "counts": {
+    "training_users": 193549,
+    "items": 49441,
+    "training_positive_interactions": 15141318,
+    "model_validation": 500,
+    "validation": 1000,
+    "test": 5000,
+    "queries": 6000
+  },
+  "models": {
+    "sasrec4": {
+      "configurations": 43,
+      "input_hashes_verified": true,
+      "exact_recommendations_have_past_training_support": true
+    },
+    "twotower_large": {
+      "configurations": 43,
+      "input_hashes_verified": true,
+      "exact_recommendations_have_past_training_support": true
+    }
+  }
+}
